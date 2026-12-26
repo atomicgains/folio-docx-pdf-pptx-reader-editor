@@ -72,11 +72,11 @@ def verify(file):
     cpu = 0x0100000c if "apple silicon" in Path(file).name.lower().replace("-", " ") else 0x01000007
     with zipfile.ZipFile(file) as z:
         assert z.testzip() is None
-        root = "Folio.app/Contents/"
+        root = "Atomic Gains Docs.app/Contents/"
         names = z.namelist()
         assert len(names) == len(set(names)) and all(n.startswith(root) for n in names)
         meta = plistlib.loads(z.read(root+"Info.plist"))
-        assert meta["CFBundleExecutable"] == "Folio" and meta["CFBundleShortVersionString"] == "3.6.0"
+        assert meta["CFBundleExecutable"] == "Folio" and meta["CFBundleShortVersionString"] == "3.7.0"
         assert {t["CFBundleTypeExtensions"][0] for t in meta["CFBundleDocumentTypes"]} == {"pptx","pdf","docx"}
         verify_archive(z.read(root+"Resources/app.asar"), meta["ElectronAsarIntegrity"])
         symlinks = [f for f in z.infolist() if stat.S_ISLNK(f.external_attr >> 16)]

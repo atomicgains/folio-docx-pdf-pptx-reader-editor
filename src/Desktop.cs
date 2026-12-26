@@ -17,12 +17,12 @@ using System.Text.RegularExpressions;
 using Microsoft.Win32;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-[assembly:AssemblyTitle("Folio")]
-[assembly:AssemblyProduct("Folio")]
-[assembly:AssemblyDescription("Folio • Offline DOCX, PPTX and PDF editor")]
-[assembly:AssemblyCompany("Folio Desktop")]
-[assembly:AssemblyVersion("3.6.0.0")]
-[assembly:AssemblyFileVersion("3.6.0.0")]
+[assembly:AssemblyTitle("Atomic Gains Docs")]
+[assembly:AssemblyProduct("Atomic Gains Docs")]
+[assembly:AssemblyDescription("Atomic Gains Docs • Offline DOCX, PPTX and PDF editor")]
+[assembly:AssemblyCompany("Atomic Gains")]
+[assembly:AssemblyVersion("3.7.0.0")]
+[assembly:AssemblyFileVersion("3.7.0.0")]
 
 namespace Folio
 {
@@ -56,7 +56,7 @@ static class Boot
     }
     public static void ShowError(Exception e)
     {
-        MessageBox.Show(e.GetBaseException().Message, "Folio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(e.GetBaseException().Message, "Atomic Gains Docs", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
     [STAThread]
     static void Main(string[] args)
@@ -126,7 +126,8 @@ static class Boot
 static class Association
 {
     const string Id = "FolioWriter.Document.1", PdfId = "FolioWriter.PDF.1", DeckId = "FolioWriter.Presentation.1",
-                 App = "Folio", Key = @"Software\FolioWriter\Capabilities";
+                 App = "Atomic Gains Docs", Key = @"Software\FolioWriter\Capabilities";
+    // Stable ProgIDs, registered-app key and installed path keep existing file choices working.
     static readonly string Installed =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs",
                      "FolioWriter", "Folio.exe");
@@ -152,14 +153,14 @@ static class Association
         return Boot.Exe;
     }
     static readonly string Shortcut =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Folio.lnk");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Atomic Gains Docs.lnk");
     [DllImport("shell32.dll")]
     static extern void SHChangeNotify(uint id, uint flags, IntPtr a, IntPtr b);
     [DllImport("shlwapi.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     static extern int AssocQueryStringW(uint flags, uint kind, string association, string verb,
                                         StringBuilder result, ref uint length);
     // Ask Windows for the effective handler. Registration alone doesn't make
-    // this particular copy of Folio the default. Never change UserChoice.
+    // this particular copy of Atomic Gains Docs the default. Never change UserChoice.
     static object Handler(string type)
     {
         string label = "Check Windows Settings";
@@ -174,10 +175,10 @@ static class Association
                 active = String.Equals(path, AppPath, StringComparison.OrdinalIgnoreCase);
                 string name = Path.GetFileNameWithoutExtension(path);
                 if (active)
-                    label = "Folio · this version";
+                    label = "Atomic Gains Docs · this version";
                 else if (name.Equals("OpenWith", StringComparison.OrdinalIgnoreCase))
                     label = "Choose an app";
-                else if (name.StartsWith("Folio", StringComparison.OrdinalIgnoreCase))
+                else if (name.StartsWith(App, StringComparison.OrdinalIgnoreCase) || name.StartsWith("Folio", StringComparison.OrdinalIgnoreCase))
                     label = name + " · another copy";
                 else if (name.Length > 0)
                     label = name.Equals("POWERPNT", StringComparison.OrdinalIgnoreCase) ? "PowerPoint" :
@@ -210,15 +211,22 @@ static class Association
     }
     public static void Add()
     {
+        if (File.Exists(Shortcut))
+        {
+            dynamic checkShell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+            dynamic existing = checkShell.CreateShortcut(Shortcut);
+            if (!String.Equals((string)existing.TargetPath, AppPath, StringComparison.OrdinalIgnoreCase))
+                throw new IOException("Another shortcut already uses this name.");
+        }
         if (!Registered() &&
             (File.Exists(Shortcut) ||
-             Registry.GetValue(@"HKEY_CURRENT_USER\Software\RegisteredApplications", App, null) != null ||
+             Registry.GetValue(@"HKEY_CURRENT_USER\Software\RegisteredApplications", "Folio", null) != null ||
              Registry.GetValue(@"HKEY_CURRENT_USER\Software\Classes\Applications\Folio.exe\shell\open\command", "",
                                null) != null))
-            throw new IOException("Another app named Folio is already registered. Use Open with in Explorer and " +
+            throw new IOException("Another app named Atomic Gains Docs is already registered. Use Open with in Explorer and " +
                                   "browse to this executable.");
         string id = @"Software\Classes\" + Id, app = @"Software\Classes\Applications\Folio.exe";
-        Set(id, "", "Folio Word document");
+        Set(id, "", "Atomic Gains Docs Word document");
         Set(id + @"\DefaultIcon", "", "\"" + AppPath + "\",0");
         Set(id + @"\shell\open\command", "", Command);
         Set(id + @"\Application", "ApplicationName", App);
@@ -228,7 +236,7 @@ static class Association
         using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\.docx\OpenWithProgids"))
             k.SetValue(Id, new byte[0], RegistryValueKind.None);
         string pdf = @"Software\Classes\" + PdfId;
-        Set(pdf, "", "Folio PDF document");
+        Set(pdf, "", "Atomic Gains Docs PDF document");
         Set(pdf + @"\DefaultIcon", "", "\"" + AppPath + "\",0");
         Set(pdf + @"\shell\open\command", "", Command);
         Set(pdf + @"\Application", "ApplicationName", App);
@@ -237,7 +245,7 @@ static class Association
         using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\.pdf\OpenWithProgids"))
             k.SetValue(PdfId, new byte[0], RegistryValueKind.None);
         string deck = @"Software\Classes\" + DeckId;
-        Set(deck, "", "Folio PowerPoint presentation");
+        Set(deck, "", "Atomic Gains Docs PowerPoint presentation");
         Set(deck + @"\DefaultIcon", "", "\"" + AppPath + "\",0");
         Set(deck + @"\shell\open\command", "", Command);
         Set(deck + @"\Application", "ApplicationName", App);
@@ -249,12 +257,12 @@ static class Association
         Set(Key, "ApplicationDescription", "Open, edit and sign PDF files and edit Word and PowerPoint files offline.");
         Set(Key, "ApplicationIcon", "\"" + AppPath + "\",0");
         Set(Key + @"\FileAssociations", ".docx", Id);
-        Set(@"Software\RegisteredApplications", App, Key);
+        Set(@"Software\RegisteredApplications", "Folio", Key);
         dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic link = shell.CreateShortcut(Shortcut);
         link.TargetPath = AppPath;
         link.WorkingDirectory = Path.GetDirectoryName(AppPath);
-        link.Description = "Folio, offline document, presentation and PDF editor";
+        link.Description = "Atomic Gains Docs, offline document, presentation and PDF editor";
         link.IconLocation = AppPath + ",0";
         link.Save();
         SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
@@ -273,8 +281,8 @@ static class Association
         using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Classes\.docx\OpenWithProgids", true)) if (k != null)
             k.DeleteValue(Id, false);
         using (var k = Registry.CurrentUser.OpenSubKey(@"Software\RegisteredApplications",
-                                                       true)) if (k != null && (string)k.GetValue(App) == Key)
-            k.DeleteValue(App, false);
+                                                       true)) if (k != null && (string)k.GetValue("Folio") == Key)
+            k.DeleteValue("Folio", false);
         if (File.Exists(Shortcut))
         {
             dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
@@ -322,7 +330,7 @@ class Desktop : Form
     {
         this.args = args;
         Icon = Icon.ExtractAssociatedIcon(Boot.Exe);
-        Text = "Folio";
+        Text = "Atomic Gains Docs";
         BackColor = Color.FromArgb(248, 249, 247);
         MinimumSize = new Size(750, 530);
         StartPosition = FormStartPosition.CenterScreen;
@@ -444,7 +452,7 @@ class Desktop : Form
                     a.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited)
                     BeginInvoke((Action)(() =>
                                          {
-                                             Error("The editor stopped responding. Reopen Folio and check Saved " +
+                                             Error("The editor stopped responding. Reopen Atomic Gains Docs and check Saved " +
                                                    "copies for your latest recovery file.");
                                              allowClose = true;
                                              Close();
@@ -462,7 +470,7 @@ class Desktop : Form
         }
         catch (Exception ex)
         {
-            Error("Folio could not start the Microsoft Edge WebView2 Runtime.\n\n" + ex.GetBaseException().Message);
+            Error("Atomic Gains Docs could not start the Microsoft Edge WebView2 Runtime.\n\n" + ex.GetBaseException().Message);
             allowClose = true;
             Close();
         }
@@ -530,7 +538,7 @@ class Desktop : Form
         BeginInvoke((Action)(() =>
                              {
                                  if (MessageBox.Show(this, "Open this link in your web browser?\n\n" + u.AbsoluteUri,
-                                                     "Folio", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                                                     "Atomic Gains Docs", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                                                      MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                                      try
                                      {
@@ -552,7 +560,7 @@ class Desktop : Form
 #if QA
         Log("ERROR " + message);
 #else
-        MessageBox.Show(this, message, "Folio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(this, message, "Atomic Gains Docs", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 #endif
     }
     // The recovery title is deliberately separate from the original path.
@@ -563,7 +571,7 @@ class Desktop : Form
 
     void UpdateTitle()
     {
-        Text = (dirty ? "* " : "") + Name + "  –  Folio";
+        Text = (dirty ? "* " : "") + Name + "  –  Atomic Gains Docs";
     }
     static string Str(Dictionary<string, object> m, string k)
     {
@@ -604,7 +612,7 @@ class Desktop : Form
     {
         if (b.Length > MaxBytes)
             throw new InvalidDataException(
-                "This file exceeds Folio’s 64 MB document limit. Try reducing large pictures in a copy.");
+                "This file exceeds Atomic Gains Docs’s 64 MB document limit. Try reducing large pictures in a copy.");
         if (isPdf)
         {
             if (b.Length < 8 || !Encoding.ASCII.GetString(b, 0, Math.Min(b.Length, 1024)).Contains("%PDF-"))
@@ -693,7 +701,7 @@ class Desktop : Form
                          .Select(f => info(f, true))
                          .ToArray();
         Post(new { type = "home", files, copies, registered = Association.Registered() });
-        Text = "Folio";
+        Text = "Atomic Gains Docs";
     }
     void LoadDocument(string f, bool copy)
     {
@@ -710,7 +718,7 @@ class Desktop : Form
         var file = new FileInfo(f);
         if (!file.Exists)
             throw new FileNotFoundException(
-                "Folio couldn’t find this file. It may have moved or may need to be made available offline.\n\n" + f);
+                "Atomic Gains Docs couldn’t find this file. It may have moved or may need to be made available offline.\n\n" + f);
         if (file.Length > MaxBytes)
             throw new InvalidDataException("This file exceeds the 64 MB document limit.");
         var b = File.ReadAllBytes(f);
@@ -754,9 +762,9 @@ class Desktop : Form
     {
         using (var dialog = new OpenFileDialog {
             Filter = onlyPdf ? "PDF documents (*.pdf)|*.pdf"
-                             : "All Folio files|*.docx;*.pptx;*.pdf|PowerPoint presentations (*.pptx)|*.pptx|PDF " +
+                             : "All Atomic Gains Docs files|*.docx;*.pptx;*.pdf|PowerPoint presentations (*.pptx)|*.pptx|PDF " +
                                "documents (*.pdf)|*.pdf|Word documents (*.docx)|*.docx",
-            Multiselect = true, Title = "Open in Folio", RestoreDirectory = true
+            Multiselect = true, Title = "Open in Atomic Gains Docs", RestoreDirectory = true
         })
         {
             if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -936,7 +944,7 @@ class Desktop : Form
             DeleteDraft();
             return;
         }
-        var choice = MessageBox.Show(this, "Save changes to " + Name + " before closing?", "Folio",
+        var choice = MessageBox.Show(this, "Save changes to " + Name + " before closing?", "Atomic Gains Docs",
                                      MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
         if (choice == DialogResult.No)
         {
@@ -1151,7 +1159,7 @@ class Desktop : Form
                 break;
             case "unregister":
                 if (MessageBox.Show(this,
-                                    "Remove Folio from the Start menu and from the list of available default apps? Your " +
+                                    "Remove Atomic Gains Docs from the Start menu and from the list of available default apps? Your " +
                                     "documents and local copies will stay on this PC.",
                                     "Remove Windows integration", MessageBoxButtons.OKCancel,
                                     MessageBoxIcon.Question) == DialogResult.OK)

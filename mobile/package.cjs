@@ -36,8 +36,8 @@ module.exports = function buildSite(assets) {
     .replace('initial-scale=1', 'initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content')
     .replace("default-src 'none';", "default-src 'none'; manifest-src 'self';")
     .replace(
-      '<title>Folio</title>',
-      '<title>Folio · Mobile editor</title><meta name="theme-color" content="#f5f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Folio"><meta name="referrer" content="no-referrer"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest">'
+      '<title>Atomic Gains Docs</title>',
+      '<title>Atomic Gains Docs · Mobile editor</title><meta name="theme-color" content="#f5f7fc"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atomic Gains Docs"><meta name="referrer" content="no-referrer"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest">'
     )
   files.set('index.html', Buffer.from(html))
   const hash = createHash('sha256')

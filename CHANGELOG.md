@@ -1,5 +1,11 @@
 # Changes
 
+## 3.7.0-beta.1
+
+- Renamed Folio to Atomic Gains Docs while preserving app identities, profile storage, registered handlers and public links.
+- Added full-page and inside-margin pictures with stretch, crop, layer controls and nine visual wrapping choices in the Word editor.
+- Added a picture preview, one-step undo for insertion and a contextual Picture layout button for existing images.
+
 ## 3.6.0 beta 1
 
 - Open **AI Writing Checker** from Home or an editor. Check a draft, a highlighted selection, plain text, Markdown or an entire supported document offline.

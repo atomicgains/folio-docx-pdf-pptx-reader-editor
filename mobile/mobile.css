@@ -672,3 +672,25 @@ body {
 .phoneEditor .status .divide {
   display: none;
 }
+
+.mMast b {
+  font-size: clamp(15px, 4.1vw, 20px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 480px) {
+  .mMast {
+    gap: 7px;
+  }
+  .mMast b {
+    max-width: 110px;
+  }
+  .offlineBadge {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .mMast img {
+    width: 32px;
+    height: 32px;
+  }
+}

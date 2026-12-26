@@ -1,19 +1,19 @@
-# Folio 3.6 user guide
+# Atomic Gains Docs 3.7 user guide
 
 ## Get started
 
-**Windows.** Run the Folio executable from a permanent folder. The GitHub download is named `Folio-3.6-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Folio is already installed, launch it from Start. Close earlier versions after saving your work.
+**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.7-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
 
-**Mac.** In the Apple menu choose About This Mac. Choose the Apple silicon ZIP for an Apple chip such as M1 or later, or the Intel ZIP for an Intel processor. Transfer the ZIP intact to the Mac. Double-click the ZIP in Finder and drag Folio.app to Applications. Open it from Applications. macOS 13 or newer is required.
+**Mac.** In the Apple menu choose About This Mac. Choose the Apple silicon ZIP for an Apple chip such as M1 or later, or the Intel ZIP for an Intel processor. Transfer the ZIP intact to the Mac. Double-click the ZIP in Finder and drag Atomic Gains Docs.app to Applications. Open it from Applications. macOS 13 or newer is required.
 
-The Mac build is ad hoc signed and has no Apple notarization. macOS may block the first launch. Verify the source and checksums before deciding whether to use [Apple’s instructions for an unverified developer](https://support.apple.com/en-nz/guide/mac-help/mh40616/mac). Never disable Gatekeeper or ignore a malware warning. A managed Mac may require an administrator. The release checks launch each package on its native processor. Local installation and Gatekeeper policies can differ.
+The Mac build is ad hoc signed and has no Apple notarization. macOS may block the first launch. Verify the source and checksums before deciding whether to use [Apple’s instructions for an unverified developer](https://support.apple.com/en-us/guide/mac-help/mh40616/mac). Never disable Gatekeeper or ignore a malware warning. A managed Mac may require an administrator. The release checks launch each package on its native processor. Local installation and Gatekeeper policies can differ.
 
 ## iPhone and Android
 
-1. Open [Folio Mobile](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) online. Use Safari’s **Share → Add to Home Screen** on iPhone. In Chrome on Android choose **Add to Home screen** or **Install app**.
+1. Open [Atomic Gains Docs Mobile](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) online. Use Safari’s **Share → Add to Home Screen** on iPhone. In Chrome on Android choose **Add to Home screen** or **Install app**.
 2. Launch the installed icon online and wait for **Offline ready**. Installation needs approximately 99 MiB of app assets plus space for documents. Browser storage may be reclaimed. Reconnect if the status changes.
 3. Tap **Open a file**, select a downloaded DOCX, PPTX or PDF up to 24 MiB, or start from a template. Swipe toolbars horizontally to see more controls. The keyboard button opens a native text area for inserting document text or editing speaker notes. Tap **Apply text** to commit.
-4. Tap **Save**, then **Download a copy** or **Share or save to Files** when available. The file you originally selected stays unchanged. Keep an exported copy outside Folio. Browser storage and recovery drafts can disappear when site data is cleared or storage is low. Remove individual working copies from the home screen.
+4. Tap **Save**, then **Download a copy** or **Share or save to Files** when available. The file you originally selected stays unchanged. Keep an exported copy outside Atomic Gains Docs. Browser storage and recovery drafts can disappear when site data is cleared or storage is low. Remove individual working copies from the home screen.
 
 Under **On this device**, tap **…** beside a file for **File options**. Download the current file, download the previous version or choose **Open previous as a copy**. Saving that restored copy creates another file. A recovery draft keeps your last manual save available. Each document can have one previous version. Deleting the item removes both versions from the browser.
 
@@ -21,17 +21,17 @@ If two windows save different changes, the later window keeps a separate file ma
 
 The phone version is a web app. It cannot set itself as your phone’s default file handler. Use the desktop app for native file associations. Offline access requires a browser that supports service workers.
 
-## Make Folio the default
+## Set as default editor
 
-Open **Settings → Windows integration** to see the current Windows apps. A check mark means Windows points to this Folio executable. **Another copy** means Windows opens a different Folio executable, which may be older. The list refreshes when you switch back from Windows Settings.
+Open **Settings → Windows integration** to see the current Windows apps. A check mark means Windows points to this Atomic Gains Docs executable. **Another copy** means Windows opens a different Atomic Gains Docs executable, which may be older. The list refreshes when you switch back from Windows Settings.
 
-**Mac.** Select a sample file in Finder and press ⌘I. Under **Open with**, choose Folio, click **Change All**, then confirm. Repeat for .docx, .pptx and .pdf as desired. See [Apple’s guide](https://support.apple.com/en-nz/guide/mac-help/mh35597/mac).
+**Mac.** Select a sample file in Finder and press ⌘I. Under **Open with**, choose Atomic Gains Docs, click **Change All**, then confirm. Repeat for .docx, .pptx and .pdf as desired. See [Apple’s guide](https://support.apple.com/en-us/guide/mac-help/mh35597/mac).
 
-**Windows.** On Folio Home choose **Make Folio the default**. Choose Folio in Windows Default apps for each type you want. You can also right-click a file, choose **Open with → Choose another app → Folio → Always**. Registration leaves your existing defaults alone until you choose a new one.
+**Windows.** On Atomic Gains Docs Home choose **Set as default editor**. Choose Atomic Gains Docs in Windows Default apps for each type you want. You can also right-click a file, choose **Open with → Choose another app → Atomic Gains Docs → Always**. Registration leaves your existing defaults alone until you choose a new one.
 
 ## Open and save
 
-Choose Open file or press Ctrl+O on Windows or ⌘O on Mac. Select one or more local files. Download cloud-only placeholders before going offline. Folio uses one window per document. The logo returns you to Home in another window.
+Choose Open file or press Ctrl+O on Windows or ⌘O on Mac. Select one or more local files. Download cloud-only placeholders before going offline. Atomic Gains Docs uses one window per document. The logo returns you to Home in another window.
 
 | Task | Windows | Mac |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Choose **Blank slides** or **Project update** on Home, or open an existing PPTX 
 5. Click **Present** to begin at the current slide, or use the Slide Show menu to start at the beginning. Use the arrows to advance and Escape to finish.
 6. Save an editable .pptx with Save As. The image button exports one slide to PNG. The PDF button exports all slides as images without notes or animations. Hidden slides are included. Check the exported file before sharing.
 
-Folio supports common PowerPoint features. Layout masters, diagrams, media, unusual fonts, effects, transitions and embedded charts can behave differently. Very long decks may need to be split for image-based printing. Keep the original when working with complex files.
+Atomic Gains Docs supports common PowerPoint features. Layout masters, diagrams, media, unusual fonts, effects, transitions and embedded charts can behave differently. Very long decks may need to be split for image-based printing. Keep the original when working with complex files.
 
 ## PDF tools and saved signatures
 
@@ -68,7 +68,7 @@ Click a field to fill an interactive form. Use Add text for a scanned or flat fo
 
 Choose **Tools** or press Ctrl+K on Windows or ⌘K on Mac. Combine PDFs, split at page boundaries, extract ranges, export a PNG or edit properties.
 
-**Advanced PDF** opens the current PDF, including edits, in a separate local PdfCraft workspace. Use it for layered files, attachments, document inspection, bookmarks, protection, detailed OCR review, multiple tabs and other advanced tools. On smaller screens use landscape and scroll the workspace. Use **File → Save** inside the workspace and then **Download PDF** in the Folio bar. Confirm the copy has been saved before choosing **Back to Folio**. Your regular Folio document stays open separately. Advanced edits are not included in its recovery draft.
+**Advanced PDF** opens the current PDF, including edits, in a separate local PdfCraft workspace. Use it for layered files, attachments, document inspection, bookmarks, protection, detailed OCR review, multiple tabs and other advanced tools. On smaller screens use landscape and scroll the workspace. Use **File → Save** inside the workspace and then **Download PDF** in the Atomic Gains Docs bar. Confirm the copy has been saved before choosing **Back to Atomic Gains Docs**. Your regular Atomic Gains Docs document stays open separately. Advanced edits are not included in its recovery draft.
 
 **Recognize text** reads English scans offline. Enter page numbers or ranges, choose **All pages**, select several PDFs or choose a desktop folder. Use the cleanup and rotation options to prepare scans. Save the searchable PDF or ZIP. Check the recognized text and download a corrected text file if needed. Exported images and searchable copies lose interactive elements and may lose password protection. See [PDF tools and limits](PDF-tools.md).
 
@@ -78,13 +78,22 @@ Annotate, draw, add stamps or insert images from the toolbar. Use Pages for page
 
 Choose a template or create a blank document. Use Insert for pictures, tables and links. F9 toggles focus mode. Use the page indicator to jump to a page. File includes page setup, PDF export and a plain-text copy. Check page breaks when fonts differ.
 
-**Word count** stays in the bottom bar. Tap the number of words or choose **Tools → Word count**. Select text first to compare its statistics with the whole document. Folio counts letters and numbers joined by internal apostrophes or hyphens as one word. Counts can differ from Word, especially for languages without spaces.
+**Word count** stays in the bottom bar. Tap the number of words or choose **Tools → Word count**. Select text first to compare its statistics with the whole document. Atomic Gains Docs counts letters and numbers joined by internal apostrophes or hyphens as one word. Counts can differ from Word, especially for languages without spaces.
 
 **Spelling** automatically underlines likely errors after you pause typing. Click the indicator or press F7 to review suggestions, add words to your local dictionary, change between UK and US English, or turn automatic checking off. The count covers all detected matches. The first 1,500 marks are drawn for responsiveness. This check covers Word documents. Phone text-entry fields can also use the device keyboard’s spelling features.
 
+## Insert a picture
+
+Click in the main document where the picture belongs. Use **Picture** or **Insert → Image** and pick a PNG, JPEG, GIF or TIFF. On a phone, use the picture button at the bottom. Select any picture later and choose **Picture layout**.
+
+- **Full page** fills all four edges of the current page, including the margins. **Inside margins** fills the area between the margins. Both use this section’s paper size and orientation. The picture stays with its anchor paragraph as the document reflows.
+- **Stretch to fit** keeps the entire picture but can distort it. **Crop to fill** trims the edges evenly and keeps the original proportions. The picture sits behind text by default. **In front of text** can cover existing writing.
+- **In line with text** moves like a character. **Square**, **Tight**, **Through**, **Text on left** and **Text on right** let text flow around a picture. Tight and Through may resemble Square without a custom wrap outline. **Top and bottom** keeps both sides clear.
+- Use a body paragraph outside a table for page fills. Click an exposed edge to select a background. Use **Undo** to remove a newly inserted picture. A printer needs borderless printing support to reach the physical paper edges.
+
 ## AI Writing Checker
 
-**Start with text.** Choose **AI Writing Checker** on the Folio home screen. Paste or type an English draft and choose **Check draft**. To check part of it, highlight that passage and choose **Check selection**. **Open .txt or .md** reads a local UTF-8 text or Markdown file and checks it immediately.
+**Start with text.** Choose **AI Writing Checker** on the Atomic Gains Docs home screen. Paste or type an English draft and choose **Check draft**. To check part of it, highlight that passage and choose **Check selection**. **Open .txt or .md** reads a local UTF-8 text or Markdown file and checks it immediately.
 
 **Start with a document.** In Word, use the status bar or **Tools → AI Writing Checker**. In the regular PDF viewer and slide editor, use the top toolbar. Swipe the toolbar sideways on a small screen. Highlighting text before opening the checker starts with **Selected text**. Without a selection it reads the whole file. The source menu switches between the two.
 
@@ -119,7 +128,7 @@ Whole-file checks read accepted Word text, slide text and speaker notes, or copy
 
 In a Word document, click **AI phrases** beside **Spelling** at the bottom of the window, or choose **Tools → AI phrases**. In the slide editor and the regular PDF viewer, use **AI phrases** in the top toolbar. On a small screen, swipe the toolbar sideways if needed.
 
-Folio checks the current text against 627 English phrases on your device. It shows how often each appears, grouped into **1 word**, **2 words**, **3 words** and **4 words**. Five longer entries have their own section when found. On phones, tap a length to switch columns. Each column starts with the most frequent phrase. You can sort alphabetically or filter the results.
+Atomic Gains Docs checks the current text against 627 English phrases on your device. It shows how often each appears, grouped into **1 word**, **2 words**, **3 words** and **4 words**. Five longer entries have their own section when found. On phones, tap a length to switch columns. Each column starts with the most frequent phrase. You can sort alphabetically or filter the results.
 
 Choose a phrase to see it in context. The arrows step through up to 12 examples per phrase. The counts include every match. In Word, **Go to text** selects the passage for editing. If you selected text before opening the report, switch **Document** to **Selection** to check just that excerpt. Reopen the report after an edit to count again.
 
@@ -134,9 +143,9 @@ Writers commonly use these phrases. A match cannot establish whether a person or
 
 ## Local storage and recovery
 
-Folio tries to save a draft when it moves into the background. A phone can suspend the app before it finishes. Save important edits explicitly and download a file outside the browser.
+Atomic Gains Docs tries to save a draft when it moves into the background. A phone can suspend the app before it finishes. Save important edits explicitly and download a file outside the browser.
 
-On desktop, Folio snapshots changed documents about every 15 seconds. After an interruption, choose **Saved copies** on Home. Open the desired version and choose Save As. Discarding changes on close removes that session's recovery copy. Folio keeps up to five earlier versions per document and 100 previous versions overall. Recovery is best effort. Save work regularly.
+On desktop, Atomic Gains Docs snapshots changed documents about every 15 seconds. After an interruption, choose **Saved copies** on Home. Open the desired version and choose Save As. Discarding changes on close removes that session's recovery copy. Atomic Gains Docs keeps up to five earlier versions per document and 100 previous versions overall. Recovery is best effort. Save work regularly.
 
 **Settings → Storage folder** opens the local profile. Clearing the recent list leaves files and backups intact. Recovery files, previous versions and recent paths are ordinary local data. Protect your computer account and use disk encryption when handling sensitive information.
 

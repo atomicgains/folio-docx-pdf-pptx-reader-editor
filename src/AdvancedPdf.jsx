@@ -35,7 +35,7 @@ export default function AdvancedPdf({ source, close }) {
       if (m.type === 'leaveAdvanced') leave()
     })
     const timeout = setTimeout(
-      () => fail('Loading took too long. Return to Folio and check your available memory.'),
+      () => fail('Loading took too long. Return to Atomic Gains Docs and check your available memory.'),
       65000
     )
     function onReady() {
@@ -127,7 +127,7 @@ export default function AdvancedPdf({ source, close }) {
       <div className="advBar">
         <button className="secondary" disabled={keeping} onClick={leave}>
           <ArrowLeft size={16} />
-          Back to Folio
+          Back to Atomic Gains Docs
         </button>
         <div>
           <b>Advanced PDF · PdfCraft</b>
@@ -164,7 +164,7 @@ export default function AdvancedPdf({ source, close }) {
               {output && kept === output
                 ? 'This copy is saved on your device. '
                 : 'Use File → Save and keep a copy before leaving. '}
-              Returning to Folio closes all advanced tabs and leaves your original document unchanged.
+              Returning to Atomic Gains Docs closes all advanced tabs and leaves your original document unchanged.
             </p>
             <button className="primary" autoFocus onClick={() => ask(false)}>
               Keep editing

@@ -1,4 +1,4 @@
-# How Folio works
+# How Atomic Gains Docs works
 
 ## Follow a file through the code
 
@@ -82,4 +82,10 @@ Editor JavaScript, separate editor styles, spelling dictionaries and the PDF wor
 
 Word printing clones rendered pages at normal zoom and restores the original view. Slides are rasterized in order with a pixel budget, sized from Office units at 9,525 EMU per CSS pixel. Printing cleans up object URLs. PDF edits use incremental output when possible. Applying a redaction or replacing text forces a rewrite. This cannot remove data already stored in earlier backups.
 
-The PDF build redirects the component's default stamp store to Folio's encrypted library. The build stops unless exactly one expected integration point matches. Keep the PDF version pinned until the signature tests and licence checks pass again.
+The PDF build redirects the component's default stamp store to Atomic Gains Docs's encrypted library. The build stops unless exactly one expected integration point matches. Keep the PDF version pinned until the signature tests and licence checks pass again.
+
+### Pictures and compatibility
+
+The Word editor intercepts only the standard picture picker and keeps the engine’s byte validation. The native document model stores wrap, crop and page-relative offsets. Page layout calculations live in `src/pictures.mjs`. For insertion, `tools/picture-plugin.cjs` extends the pinned DOCX core at bundle time. The engine does not group image formatting with insertion through its public API. The adapter applies standard drawing operations to the one newly minted drawing in the original transaction. No generated module on disk is modified. Verify these two integration points and run the browser tests when upgrading the engine.
+
+The previous name Folio is retained in file associations, application identities, browser origins, profile locations, protected signature storage, build internals and URLs. Renaming those identifiers independently would strand existing user data.

@@ -5,8 +5,8 @@ const { unzipSync, zipSync, strFromU8, strToU8 } = require('fflate')
 async function create(name) {
   const deck = new pptxgen()
   deck.layout = 'LAYOUT_WIDE'
-  deck.author = 'Folio'
-  deck.company = 'Folio'
+  deck.author = 'Atomic Gains Docs'
+  deck.company = 'Atomic Gains Docs'
   deck.title = name === 'slides' ? 'New presentation' : 'Project update'
   deck.theme = { headFontFace: 'Arial', bodyFontFace: 'Arial', lang: 'en-US' }
   const ink = '123274',

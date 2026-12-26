@@ -88,7 +88,7 @@ export default function PhoneHome({
       <div className="homeWrap">
         <header className="mMast">
           <img src="./logo.png" width="37" height="37" alt="" />
-          <b>Folio</b>
+          <b>Atomic Gains Docs</b>
           <span className={'offlineBadge ' + (offline === true ? 'ready' : '')} role="status">
             {offline === true ? <Check size={15} /> : <CloudOff size={15} />}
             {offline === true
@@ -196,7 +196,7 @@ export default function PhoneHome({
         {!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone && (
           <button className="mInstall" onClick={install}>
             <Smartphone size={20} />
-            <span>Add Folio to your home screen</span>
+            <span>Add Atomic Gains Docs to your home screen</span>
             <ChevronRight size={16} />
           </button>
         )}
@@ -264,7 +264,7 @@ export default function PhoneHome({
           </Sheet>
         )}
         {closeHelp && (
-          <Sheet title="Folio on your phone" close={closeHelp}>
+          <Sheet title="Atomic Gains Docs on your phone" close={closeHelp}>
             <h3>Install once</h3>
             <p>
               On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as

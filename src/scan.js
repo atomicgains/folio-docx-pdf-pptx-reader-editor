@@ -218,13 +218,13 @@ export async function recognize({
           signal
         )
       }
-      output = [zipSync(entries, { level: 0 }), 'application/zip', 'Folio-searchable-files.zip']
+      output = [zipSync(entries, { level: 0 }), 'application/zip', 'Atomic-Gains-Docs-searchable-files.zip']
     } else {
       const data = await scan(viewer, list, 'Current PDF')
       output = [
         data,
         'application/pdf',
-        'Folio-searchable-' + (list.length === 1 ? list[0] + 1 : 'pages') + '.pdf',
+        'Atomic-Gains-Docs-searchable-' + (list.length === 1 ? list[0] + 1 : 'pages') + '.pdf',
       ]
     }
     return { output, text: captured.join('\n\n'), confidence: Math.round(confidence / processed) }

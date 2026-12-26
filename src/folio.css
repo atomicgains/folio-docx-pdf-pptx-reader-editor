@@ -1321,3 +1321,21 @@ time,
     width: 19px;
   }
 }
+
+.brand {
+  margin: 0 0 32px;
+  gap: 10px;
+  letter-spacing: -0.02em;
+}
+.brand span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #c6dcff;
+  line-height: 1.15;
+}
+.brand strong {
+  display: block;
+  color: #fff;
+  font-size: 25px;
+  letter-spacing: -0.7px;
+}

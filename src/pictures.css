@@ -1,0 +1,311 @@
+.pictureTool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--shade);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pictureTool.selected,
+.pictureTool:hover {
+  background: var(--chip);
+  color: var(--accent);
+}
+.pictureDialog {
+  color: var(--fg);
+  background: var(--surface);
+  width: min(780px, calc(100vw - 24px));
+  max-width: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  box-shadow: 0 24px 74px #11264b36;
+  overflow: hidden;
+}
+.pictureDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pictureDialog::backdrop {
+  background: #11254659;
+}
+.pictureDialog :is(header, footer) {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  padding: 15px 23px;
+}
+.pictureDialog header {
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.pictureDialog footer {
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+}
+.pictureDialog button,
+.pictureDialog select {
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.pictureDialog button:disabled {
+  cursor: default;
+  opacity: 0.53;
+}
+.pictureDialog button:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--shade);
+}
+.pictureDialog :focus-visible,
+button.pictureTool:focus-visible {
+  outline: 3px solid #508fff;
+  outline-offset: 1px;
+}
+.pictureDialog header button {
+  border: 0;
+}
+.picContent {
+  padding: 20px 24px 24px;
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 23px;
+  overflow: auto;
+  min-height: 0;
+}
+.picSide {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--shade);
+  border-radius: 12px;
+  padding: 16px;
+  gap: 16px;
+}
+.picMat {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 245px;
+}
+.picPaper,
+.picNatural {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+}
+.picPaper {
+  background: white;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-height: 245px;
+  box-shadow: 0 3px 13px #18295025;
+  justify-self: stretch;
+  align-self: center;
+  margin: auto;
+}
+.picPaper {
+  width: min(100%, var(--picWidth, 176px));
+}
+.picPaper img,
+.picNatural img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.picInfo {
+  min-width: 0;
+}
+.picInfo b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.picInfo p,
+.picInfo small,
+.picHelp {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.48;
+}
+.picSettings h3 {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0 0 9px;
+  font-weight: 640;
+}
+.picSettings h3:not(:first-child) {
+  margin-top: 18px;
+}
+.picGrid,
+.picOptions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.picGrid.picWide,
+.picOptions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pictureDialog .picTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  padding: 9px 3px;
+  min-height: 75px;
+  font-size: 13px;
+  font-weight: 530;
+}
+.pictureDialog .picWide .picTile {
+  flex-direction: row;
+  min-height: 65px;
+  gap: 13px;
+  font-size: 14px;
+}
+.pictureDialog .picTile[aria-pressed='true'],
+.pictureDialog .picTile[aria-pressed='true']:hover:not(:disabled) {
+  border-color: var(--brand);
+  background: #ebf3ff;
+  box-shadow: inset 0 0 0 1px var(--brand);
+  color: #154fae;
+}
+.picTick {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+}
+.picOptions {
+  margin-top: 10px;
+}
+.picOptions select {
+  width: 100%;
+  padding: 8px 26px 8px 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.pictureDialog footer button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  min-height: 40px;
+}
+.pictureDialog footer .picApply {
+  background: #205bd6;
+  color: white;
+  border-color: #205bd6;
+}
+.pictureDialog footer .picApply:hover:not(:disabled) {
+  background: #164bb9;
+}
+.pictureDialog [role='alert'] {
+  padding: 8px 24px;
+  background: #fff1ed;
+  color: #9f2c15;
+  line-height: 1.4;
+}
+@media (max-width: 940px) {
+  .topTools .pictureTool span {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .pictureDialog {
+    max-height: calc(100dvh - 14px);
+    width: calc(100vw - 14px);
+    border-radius: 13px;
+  }
+  .pictureDialog :is(header, footer) {
+    padding: 9px 13px;
+  }
+  .picContent {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+  .picSide {
+    flex-direction: row;
+    align-items: center;
+    padding: 9px 11px;
+    gap: 13px;
+  }
+  .picMat {
+    width: 60px;
+    height: 70px;
+    flex: none;
+  }
+  .picInfo p,
+  .picInfo small {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+  .picPaper {
+    max-height: 70px;
+    width: min(100%, var(--picSmall, 50px));
+  }
+  .picGrid,
+  .picOptions {
+    gap: 6px;
+  }
+  .pictureDialog .picWide .picTile {
+    gap: 5px;
+    font-size: 12px;
+    min-height: 56px;
+  }
+  .pictureDialog .picTile {
+    font-size: 12px;
+    min-height: 69px;
+    line-height: 1.12;
+  }
+  .picSettings h3:not(:first-child) {
+    margin-top: 11px;
+  }
+  .picOptions select {
+    padding: 9px 4px;
+  }
+  .picTick {
+    right: 2px;
+    top: 2px;
+    width: 12px;
+  }
+  .picSettings h3 {
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 510px) {
+  .picMat {
+    height: 115px;
+  }
+  .picPaper {
+    max-height: 115px;
+  }
+}
+@media print {
+  .pictureDialog,
+  .pictureTool {
+    display: none !important;
+  }
+}

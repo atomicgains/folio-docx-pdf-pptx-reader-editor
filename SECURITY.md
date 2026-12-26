@@ -8,9 +8,9 @@ Only the newest 3.x release is a maintenance target for this source tree. There 
 
 ## Browser and OCR privacy
 
-Advanced PDF runs pinned third-party application code locally on the Folio origin. The frame is part of the trusted application. Its content security policy restricts connections to packaged resources and blobs. Both desktop hosts limit native file operations to their main frame. Ordinary and advanced workspaces have separate save histories. Keep a separate copy before using tools that can flatten interactive fields, discard signatures or remove security settings.
+Advanced PDF runs pinned third-party application code locally on the Atomic Gains Docs origin. The frame is part of the trusted application. Its content security policy restricts connections to packaged resources and blobs. Both desktop hosts limit native file operations to their main frame. Ordinary and advanced workspaces have separate save histories. Keep a separate copy before using tools that can flatten interactive fields, discard signatures or remove security settings.
 
-The mobile app fetches its application assets from the web host. As with other websites, that host can receive connection metadata. Folio does not send document bytes to a document processing service. The service worker caches packaged assets only. IndexedDB holds encrypted copies and visual signatures with a browser-managed, non-exportable key. File names, times, the personal dictionary and preferences remain readable. A person with access to an unlocked session, code running on the same origin or a compromised site update can access this data. Use an isolated HTTPS origin for private deployments. Do not rely on browser storage as a lasting backup.
+The mobile app fetches its application assets from the web host. As with other websites, that host can receive connection metadata. Atomic Gains Docs does not send document bytes to a document processing service. The service worker caches packaged assets only. IndexedDB holds encrypted copies and visual signatures with a browser-managed, non-exportable key. File names, times, the personal dictionary and preferences remain readable. A person with access to an unlocked session, code running on the same origin or a compromised site update can access this data. Use an isolated HTTPS origin for private deployments. Do not rely on browser storage as a lasting backup.
 
 OCR runs in a local worker. Exports can contain sensitive recognized text or a rendered image. They do not inherit the source file's encryption. Split archives contain generated PDF names. Check the resulting files before sharing. On mobile, device keyboard, sharing and printing services have their own privacy settings.
 
@@ -21,13 +21,13 @@ OCR runs in a local worker. Exports can contain sensitive recognized text or a r
 - The Mac package restricts loading to its integrity-checked ASAR. Node environment options, Node command-line inspection, Run as Node and extra file-protocol privileges are disabled. Production builds omit the test driver.
 - Native pickers choose output paths. Recent-file clicks must match a path offered by the host. Office package checks limit file size, declared expanded size, part size and entry count. They reject standard macro projects, ActiveX parts, signed XML parts and unsafe part names. These checks do not fully validate arbitrary document contents.
 - Standard document saves detect changed originals, stage writes and keep local versions. Exports are separate writes. A storage failure, competing writer or unusual filesystem can still affect the result.
-- Saved signature libraries use Windows Data Protection for the current user or Electron safeStorage with macOS Keychain protection. Folio does not need users to send or upload signatures.
+- Saved signature libraries use Windows Data Protection for the current user or Electron safeStorage with macOS Keychain protection. Atomic Gains Docs does not need users to send or upload signatures.
 
 ## What remains exposed
 
 On phones, the local browser library retains up to one previous manual save per document. It uses the same encrypted storage as the current copy. Names, sizes and timestamps are visible in the local index. Deleting an item removes both records. Separate conflict copies, restored copies, advanced exports and downloads must be managed separately.
 
-Documents, recent paths, application caches, previous versions, recovery copies and exported files may be readable under the local account. Files are under the FolioWriter profile on Windows or the Folio Application Support folder on Mac. Use **Settings → Storage folder** to inspect them. Deleting a saved signature or applying a redaction leaves old versions intact. Disk encryption and a locked session matter.
+Documents, recent paths, application caches, previous versions, recovery copies and exported files may be readable under the local account. Files are under the FolioWriter profile on Windows or the Atomic Gains Docs Application Support folder on Mac. Use **Settings → Storage folder** to inspect them. Deleting a saved signature or applying a redaction leaves old versions intact. Disk encryption and a locked session matter.
 
 The editor can load saved marks while the session is unlocked. A placed signature can be copied. A valid document may contain hyperlinks, metadata, hidden slides, attached content or embedded objects. Treat unfamiliar documents with care. The engine does not sanitize files for redistribution. Verify redactions and review saved copies before sharing.
 

@@ -554,8 +554,8 @@ export default function Slides({ file, toast }) {
   return (
     <div className={'slidesDesk' + (dark ? ' night' : '') + (__MOBILE__ && !rail ? ' compactDeck' : '')}>
       <header className="slideHeader">
-        <button className="slideLogo" title="Folio home" onClick={() => send('home')}>
-          <img src="logo.png" width="35" alt="Folio" />
+        <button className="slideLogo" title="Atomic Gains Docs home" onClick={() => send('home')}>
+          <img src="logo.png" width="35" alt="Atomic Gains Docs" />
         </button>
         <div className="slideName" title={fileInfo.path || fileInfo.name}>
           <strong>{fileInfo.name}</strong>

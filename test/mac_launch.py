@@ -8,10 +8,10 @@ import time
 if platform.system() != "Darwin":
     raise SystemExit("Requires macOS")
 kind = "Apple silicon" if platform.machine() == "arm64" else "Intel"
-archive = Path("build/release") / f"Folio 3.6 - Mac {kind}.zip"
+archive = Path("build/release") / f"Atomic Gains Docs 3.7 - Mac {kind}.zip"
 with tempfile.TemporaryDirectory() as directory:
     subprocess.run(["ditto","-x","-k",archive,directory],check=True)
-    bundle = Path(directory)/"Folio.app"
+    bundle = Path(directory)/"Atomic Gains Docs.app"
     subprocess.run(["codesign","--verify","--deep","--strict",bundle],check=True)
     # Isolate this particular process and its test profile from normal app data.
     command = [bundle/"Contents/MacOS/Folio", "--user-data-dir="+str(Path(directory)/"profile")]
@@ -19,8 +19,8 @@ with tempfile.TemporaryDirectory() as directory:
     try:
         time.sleep(10)
         if process.poll() is not None:
-            raise RuntimeError(f"Folio exited early with status {process.returncode}")
-        print(f"PASS {kind} ({platform.machine()}) native Folio launch for 10 seconds")
+            raise RuntimeError(f"Atomic Gains Docs exited early with status {process.returncode}")
+        print(f"PASS {kind} ({platform.machine()}) native Atomic Gains Docs launch for 10 seconds")
     finally:
         if process.poll() is None:
             process.terminate()

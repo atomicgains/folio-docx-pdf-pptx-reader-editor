@@ -22,9 +22,9 @@ def info(raw):
     for key in list(p):
         if key.endswith("UsageDescription") or key in ("ElectronAsarIntegrity", "NSAppTransportSecurity"):
             del p[key]
-    p.update(CFBundleDisplayName="Folio", CFBundleName="Folio", CFBundleExecutable="Folio",
-             CFBundleIdentifier=ID, CFBundleIconFile="Folio.icns", CFBundleShortVersionString="3.6.0",
-             CFBundleVersion="3.6.0", LSApplicationCategoryType="public.app-category.productivity",
+    p.update(CFBundleDisplayName="Atomic Gains Docs", CFBundleName="Folio", CFBundleExecutable="Folio",
+             CFBundleIdentifier=ID, CFBundleIconFile="Folio.icns", CFBundleShortVersionString="3.7.0",
+             CFBundleVersion="3.7.0", LSApplicationCategoryType="public.app-category.productivity",
              CFBundleDocumentTypes=[dict(CFBundleTypeName=name, CFBundleTypeRole="Editor", LSHandlerRank="Alternate",
               LSItemContentTypes=[uti], CFBundleTypeExtensions=[ext], CFBundleTypeMIMETypes=[mime])
               for ext, name, uti, mime in TYPES])
@@ -32,7 +32,7 @@ def info(raw):
 
 
 def stage(runtime, root):
-    app = root / "Folio.app"
+    app = root / "Atomic Gains Docs.app"
     resources = app / "Contents/Resources"
     resources.mkdir(parents=True)
     modes, links = {}, {}
@@ -65,7 +65,7 @@ def stage(runtime, root):
                 name = dest.parents[1].stem
                 helper.update(CFBundleName=name, CFBundleDisplayName=name, CFBundleExecutable=name,
                               CFBundleIdentifier=ID+".helper"+name.removeprefix("Folio Helper").strip(" ()").lower(),
-                              CFBundleShortVersionString="3.6.0", CFBundleVersion="3.6.0")
+                              CFBundleShortVersionString="3.7.0", CFBundleVersion="3.7.0")
                 dest.write_bytes(plistlib.dumps(helper))
             else:
                 with z.open(f) as src, dest.open("wb") as out:
@@ -123,20 +123,20 @@ def pack(arch, cache, signer, output):
 
         output.mkdir(parents=True, exist_ok=True)
         kind = "Apple silicon" if arch == "arm64" else "Intel"
-        target = output / ("Folio 3.6 - Mac "+kind+".zip")
+        target = output / ("Atomic Gains Docs 3.7 - Mac "+kind+".zip")
         with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for file in sorted(app.rglob("*")):
                 if file.is_symlink() or not file.is_file():
                     continue
                 rel = file.relative_to(app).as_posix()
-                meta = zipfile.ZipInfo("Folio.app/"+rel)
+                meta = zipfile.ZipInfo("Atomic Gains Docs.app/"+rel)
                 meta.create_system = 3
                 meta.external_attr = (stat.S_IFREG | modes.get(rel, 0o644)) << 16
                 meta.compress_type = zipfile.ZIP_DEFLATED
                 with file.open("rb") as src, z.open(meta, "w") as out:
                     shutil.copyfileobj(src, out, 1024*1024)
             for rel, data in links.items():
-                meta = zipfile.ZipInfo("Folio.app/"+rel)
+                meta = zipfile.ZipInfo("Atomic Gains Docs.app/"+rel)
                 meta.create_system = 3
                 meta.external_attr = (stat.S_IFLNK | 0o777) << 16
                 z.writestr(meta, data)
