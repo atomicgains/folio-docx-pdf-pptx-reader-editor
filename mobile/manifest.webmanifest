@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Folio DOCX, PDF & PPTX Reader and Editor",
-  "short_name": "Folio",
+  "name": "Atomic Gains Docs DOCX, PDF & PPTX Reader and Editor",
+  "short_name": "Atomic Gains Docs",
   "description": "Edit DOCX, PDF and PPTX files on your phone, even offline.",
   "display": "standalone",
   "theme_color": "#205bd6",

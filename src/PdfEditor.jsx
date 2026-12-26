@@ -35,7 +35,7 @@ function libraryRequest(action, id = '', bytes) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       requests.delete(token)
-      reject(Error('No response from Folio.'))
+      reject(Error('No response from Atomic Gains Docs.'))
     }, 18000)
     requests.set(token, { resolve, reject, timer })
     send('marks', { action, id, token, bytes: bytes ? toBase64(bytes) : '' })
@@ -619,8 +619,8 @@ export default function PdfEditor({ file, toast }) {
   return (
     <div className={'pdfDesk' + (dark ? ' night' : '')}>
       <header className="pdfTop">
-        <button className="pdfLogo" onClick={() => send('home')} title="Folio home">
-          <img alt="Folio" src="logo.png" width="36" height="36" />
+        <button className="pdfLogo" onClick={() => send('home')} title="Atomic Gains Docs home">
+          <img alt="Atomic Gains Docs" src="logo.png" width="36" height="36" />
         </button>
         <div className="pdfName" title={info.path || info.name}>
           <strong>{info.name}</strong>
@@ -695,7 +695,7 @@ export default function PdfEditor({ file, toast }) {
           <h2>Couldn’t start the PDF editor</h2>
           <p>{failed}</p>
           <button className="primary" onClick={() => send('home')}>
-            Folio home
+            Atomic Gains Docs home
           </button>
         </div>
       )}

@@ -30,6 +30,7 @@ const windows = new Map(),
   pending = []
 let online = false,
   quitting = false
+// Keep the original storage and Keychain identity for upgraded installations.
 app.setName('Folio')
 if (__QA__) app.setPath('userData', path.join(__dirname, '..', 'MacTest'))
 app.enableSandbox()
@@ -227,7 +228,7 @@ function home(s) {
   })
 }
 function title(s) {
-  s.win.setTitle(s.name + ' — Folio')
+  s.win.setTitle(s.name + ' — Atomic Gains Docs')
   s.win.setDocumentEdited(s.dirty)
   if (s.file) s.win.setRepresentedFilename(s.file)
 }
@@ -273,7 +274,7 @@ function open(s, onlyPdf = false) {
   const files = dialog.showOpenDialogSync(s.win, {
     properties: ['openFile', 'multiSelections'],
     filters: [
-      { name: onlyPdf ? 'PDF' : 'Folio files', extensions: onlyPdf ? ['pdf'] : ['docx', 'pptx', 'pdf'] },
+      { name: onlyPdf ? 'PDF' : 'Atomic Gains Docs files', extensions: onlyPdf ? ['pdf'] : ['docx', 'pptx', 'pdf'] },
     ],
   })
   for (const file of files || [])
@@ -408,9 +409,9 @@ async function receive(s, m) {
       return s.ext ? create() : home(s)
     case 'setup':
       return dialog.showMessageBox(s.win, {
-        message: 'Open files with Folio by default',
+        message: 'Open files with Atomic Gains Docs by default',
         detail:
-          'Move Folio to Applications. In Finder, select one document and press ⌘I. Under Open with, choose Folio, then Change All. Repeat for each file type.',
+          'Move Atomic Gains Docs to Applications. In Finder, select one document and press ⌘I. Under Open with, choose Atomic Gains Docs, then Change All. Repeat for each file type.',
       })
     case 'folder':
       return s.file ? shell.showItemInFolder(s.file) : shell.openPath(root)
@@ -492,7 +493,7 @@ ipcMain.on('editor', (event, m) => {
 })
 function create(initial = {}) {
   const win = new BrowserWindow({
-    title: 'Folio',
+    title: 'Atomic Gains Docs',
     show: false,
     width: 1300,
     height: 860,
@@ -617,7 +618,7 @@ function menu() {
         role: 'help',
         submenu: [
           {
-            label: 'Folio Help',
+            label: 'Atomic Gains Docs Help',
             click: () => (active() ? send(active(), 'shortcut', { key: 'F1' }) : create()),
           },
         ],

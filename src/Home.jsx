@@ -138,9 +138,9 @@ function FileList({ data, copies }) {
       </div>
       {copies && (
         <p className="note">
-          Open a copy to review it, then use Save As to keep it. Folio stores up to five previous
-          versions per document and 100 versions in total. Recovery files also appear here after an
-          interruption.
+          Open a copy to review it, then use Save As to keep it. Atomic Gains Docs stores up to five
+          previous versions per document and 100 versions in total. Recovery files also appear here after
+          an interruption.
         </p>
       )}
       {files.map((f) => (
@@ -220,10 +220,10 @@ function Settings({ registered }) {
       <h1>Settings</h1>
       {mac ? (
         <>
-          <h2>Open files with Folio</h2>
+          <h2>Open files with Atomic Gains Docs</h2>
           <p>
-            Move Folio to Applications. In Finder, select a file and press ⌘I. Under Open with, select
-            Folio and choose Change All. Repeat for DOCX, PPTX and PDF.
+            Move Atomic Gains Docs to Applications. In Finder, select a file and press ⌘I. Under Open
+            with, select Atomic Gains Docs and choose Change All. Repeat for DOCX, PPTX and PDF.
           </p>
         </>
       ) : (
@@ -241,8 +241,8 @@ function Settings({ registered }) {
             ))}
           </section>
           <p>
-            Choose Folio for .docx, .pptx or .pdf in Default Apps. You can also right-click a document in
-            Explorer, select Open with, choose Folio and click Always.
+            Choose Atomic Gains Docs for .docx, .pptx or .pdf in Default Apps. You can also right-click a
+            document in Explorer, select Open with, choose Atomic Gains Docs and click Always.
           </p>
           <button className="primary" onClick={() => send('setup')}>
             <Monitor size={17} />
@@ -257,8 +257,9 @@ function Settings({ registered }) {
       )}
       <h2>Local storage</h2>
       <p>
-        Folio keeps recent paths, backups and recovery files in your local profile. Clearing the recent
-        list leaves the documents and copies intact. Use the storage folder to manage the copies.
+        Atomic Gains Docs keeps recent paths, backups and recovery files in your local profile. Clearing
+        the recent list leaves the documents and copies intact. Use the storage folder to manage the
+        copies.
       </p>
       <div className="actions">
         <button className="secondary" onClick={() => send('folder')}>
@@ -271,10 +272,10 @@ function Settings({ registered }) {
       </div>
       <h2>Keyboard shortcuts</h2>
       <Shortcuts />
-      <h2>About Folio</h2>
+      <h2>About Atomic Gains Docs</h2>
       <p>
-        Folio 3.6 for {mac ? 'macOS' : 'Windows x64'}. Word and PowerPoint editing use EigenPal editors.
-        PDF editing uses EmbedPDF. Saved signature libraries use{' '}
+        Atomic Gains Docs 3.7 for {mac ? 'macOS' : 'Windows x64'}. Word and PowerPoint editing use
+        EigenPal editors. PDF editing uses EmbedPDF. Saved signature libraries use{' '}
         {mac ? 'macOS Keychain protection' : 'Windows Data Protection'}. Complex layouts and unavailable
         fonts can look different in other editors. Save a copy when layout is critical.
       </p>
@@ -319,7 +320,9 @@ export default function Home({ data }) {
       <aside className="rail">
         <div className="brand">
           <img src="logo.png" width="38" height="38" alt="" />
-          Folio
+          <span>
+            Atomic Gains<strong>Docs</strong>
+          </span>
         </div>
         <button className="browse" onClick={() => send('open')}>
           <FolderOpen size={19} />
@@ -352,9 +355,11 @@ export default function Home({ data }) {
             <Monitor size={19} />
             <ArrowUpRight size={16} />
           </span>
-          <strong>Make Folio the default</strong>
+          <strong>Set as default editor</strong>
           <small>
-            {mac ? 'Choose Folio in Finder with Get Info.' : 'Choose a file type in Windows Settings.'}
+            {mac
+              ? 'Choose Atomic Gains Docs in Finder with Get Info.'
+              : 'Choose a file type in Windows Settings.'}
           </small>
         </button>
         <div className="local">

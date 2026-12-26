@@ -37,7 +37,7 @@ class Guard extends React.Component {
   render() {
     return this.state.error ? (
       <div className="starting">
-        <strong>Folio couldn’t display this file.</strong>
+        <strong>Atomic Gains Docs couldn’t display this file.</strong>
         <span>{this.state.error.message}</span>
         <button className="primary" onClick={() => send('home')}>
           Open another window
@@ -78,7 +78,7 @@ function App() {
         {!page ? (
           <div className="starting">
             <img src="logo.png" width="46" height="46" alt="" />
-            Opening Folio…
+            Opening Atomic Gains Docs…
           </div>
         ) : page.type === 'home' ? (
           <Home data={page} />

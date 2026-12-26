@@ -7,7 +7,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Folio version, operating system and processor
+      label: Atomic Gains Docs version, operating system and processor
     validations:
       required: true
   - type: textarea

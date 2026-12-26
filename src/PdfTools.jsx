@@ -179,18 +179,18 @@ export default function PdfTools({
               '.pdf'
           ] = data
         }
-        result([zipSync(entries, { level: 0 }), 'application/zip', 'Folio-pages.zip'])
+        result([zipSync(entries, { level: 0 }), 'application/zip', 'Atomic-Gains-Docs-pages.zip'])
       } else if (tool === 'extract') {
         result([
           safePDF(await edit.extract(pageList(range, pages))),
           'application/pdf',
-          'Folio-selection.pdf',
+          'Atomic-Gains-Docs-selection.pdf',
         ])
       } else {
         if (tool === 'image') {
           const list = pageList(range, pages)
           if (list.length !== 1) throw Error('Choose one page at a time.')
-          result([await pageImage(viewer, list[0]), 'image/png', 'Folio-page-' + (list[0] + 1) + '.png'])
+          result([await pageImage(viewer, list[0]), 'image/png', 'Atomic-Gains-Docs-page-' + (list[0] + 1) + '.png'])
         } else {
           abort.current = new AbortController()
           const scan = await recognize({
@@ -541,7 +541,7 @@ export default function PdfTools({
                   <button
                     type="button"
                     className="secondary"
-                    onClick={() => fileLink(text, 'text/plain;charset=utf-8', 'Folio-text.txt')}
+                    onClick={() => fileLink(text, 'text/plain;charset=utf-8', 'Atomic-Gains-Docs-text.txt')}
                   >
                     Save corrected text
                   </button>

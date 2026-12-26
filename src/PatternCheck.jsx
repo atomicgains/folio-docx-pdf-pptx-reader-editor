@@ -44,7 +44,7 @@ function score(text, signal, preview = false) {
     signal.addEventListener('abort', stop, { once: true })
     worker.onmessage = (e) => finish(e.data)
     worker.onerror = () =>
-      finish({ error: 'The local model could not start. Reopen Folio and try again.' })
+      finish({ error: 'The local model could not start. Reopen Atomic Gains Docs and try again.' })
     worker.postMessage({ text, preview })
   })
 }

@@ -29,6 +29,7 @@ import {
 } from 'lucide-react'
 import { send, listen, toBase64, preparePrint, textOf, words } from './bridge'
 import Find from './Find'
+import { usePictures } from './Pictures'
 import PhraseReport from './PhraseReport'
 import PatternCheck from './PatternCheck'
 import { acceptedTextRanges } from '@docx-editor.dev/core'
@@ -132,6 +133,7 @@ function Footer({
   showCount,
   showPhrases,
   showCheck,
+  pictureTool,
 }) {
   const issues = useProofing(ed, rev)
   const [count, setCount] = useState(0),
@@ -170,6 +172,7 @@ function Footer({
   const scale = (z) => ed?.setZoom(Math.min(3, Math.max(0.4, z / 100)))
   return (
     <footer className="status">
+      {pictureTool}
       <button className="pageNum" title="Go to page" onClick={() => setGo(!go)}>
         Page {view.page} of {view.total}
       </button>
@@ -312,6 +315,7 @@ export default function Editor({ file, toast }) {
   const [info, setInfo] = useState({ path: file.path, name: file.name }),
     [ed, setEd] = useState(null),
     [rev, setRev] = useState(0)
+  const pictures = usePictures(ed, toast)
   const [dark, setDark] = useState(() => localStorage.getItem('dark') === 'true')
   const [find, setFind] = useState(null)
   const [focus, setFocus] = useState(false),
@@ -484,7 +488,7 @@ export default function Editor({ file, toast }) {
     if (__MOBILE__ && ed) send('engineReady')
   }, [ed])
   const keyHandler = useEffectEvent((e) => {
-    if (countOpen || phraseScope) return
+    if (countOpen || phraseScope || pictures.dialog) return
     const k = e.key.toLowerCase()
     const actions = {
       f: () => showFind(false),
@@ -549,7 +553,7 @@ export default function Editor({ file, toast }) {
         Print…
       </M.Row>
       <M.Separator />
-      <M.Row onSelect={() => send('setup')}>Make Folio the default…</M.Row>
+      <M.Row onSelect={() => send('setup')}>Make Atomic Gains Docs the default…</M.Row>
       <M.Row shortcut={shortcut('Ctrl+W')} onSelect={() => send('close')}>
         Close
       </M.Row>
@@ -578,12 +582,17 @@ export default function Editor({ file, toast }) {
     </M.Menu>,
   ]
   const left = () => (
-    <Tool cls="folioHome" label="Folio home, templates and saved copies" run={() => send('home')}>
-      <img src="logo.png" width="38" height="38" alt="Folio" />
+    <Tool
+      cls="folioHome"
+      label="Atomic Gains Docs home, templates and saved copies"
+      run={() => send('home')}
+    >
+      <img src="logo.png" width="38" height="38" alt="Atomic Gains Docs" />
     </Tool>
   )
   const right = () => (
     <div className="topTools">
+      {pictures.button}
       <Tool label={shortcut('New document (Ctrl+N)')} run={() => send('new', { key: 'blank' })}>
         <FilePlus2 size={19} />
       </Tool>
@@ -619,7 +628,7 @@ export default function Editor({ file, toast }) {
   return (
     <div className={'editing' + (dark ? ' night' : '') + (focus ? ' focus' : '')}>
       <div className="writing">
-        <div className="canvas">
+        <div className="canvas" ref={pictures.root} onChangeCapture={pictures.capture}>
           <DocxEditor
             document={file.data}
             fonts={fonts}
@@ -640,7 +649,9 @@ export default function Editor({ file, toast }) {
         {find && <Find ed={ed} rev={rev} replace={find === 'replace'} close={closeFind} toast={toast} />}
         {spell && <Spelling ed={ed} rev={rev} close={() => setSpell(false)} toast={toast} />}
       </div>
+      {pictures.dialog}
       <Footer
+        pictureTool={(__MOBILE__ || focus) && pictures.button}
         showPhrases={showPhrases}
         showCheck={showCheck}
         showCount={showCount}
@@ -680,11 +691,11 @@ export default function Editor({ file, toast }) {
             <Shortcuts />
             <p>
               Press {shortcut('Ctrl + S')} to update the document. Recovery copies stay on this device
-              and appear under Saved copies if Folio closes unexpectedly.
+              and appear under Saved copies if Atomic Gains Docs closes unexpectedly.
             </p>
             <button className="primary" onClick={() => send('setup')}>
               <Monitor size={16} />
-              Make Folio the default
+              Make Atomic Gains Docs the default
             </button>
           </section>
         </div>

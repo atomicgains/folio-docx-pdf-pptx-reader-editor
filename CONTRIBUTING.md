@@ -1,4 +1,4 @@
-# Contributing to Folio
+# Contributing to Atomic Gains Docs
 
 Start with the [build instructions](README.md) and [code map](docs/Architecture.md). Open a focused change against the default branch. Describe the user-visible change and the tests you ran. Add a test that would have caught the issue and include a before-and-after screenshot for a visual change. Use synthetic data only.
 

@@ -1,8 +1,8 @@
-# Folio Docx, PDF & PPTX Reader and Editor
+# Atomic Gains Docs · DOCX, PDF & PPTX Reader and Editor
 
-Folio is a free, open-source DOCX editor, PDF editor and PPTX editor for Windows, Mac, iPhone and Android. Read and edit Word documents, sign PDFs and present PowerPoint slides offline. Use the AI Writing Checker and count repeated phrases on your device. No account is required.
+Atomic Gains Docs (formerly Folio) is a free, open-source DOCX editor, PDF editor and PPTX editor for Windows, Mac, iPhone and Android. Read and edit Word documents, sign PDFs and present PowerPoint slides offline. Use the AI Writing Checker and count repeated phrases on your device. No account is required.
 
-**[Open on your phone](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) · [Download for Windows or Mac](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor/releases) · [Read the guide](docs/Guide.md) · [Make Folio your default editor](docs/Guide.md#make-folio-the-default)**
+**[Website](https://atomicgains.ai/open/docs/) · [Try in your browser](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) · [Download for Windows or Mac](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor/releases) · [Read the guide](docs/Guide.md) · [Make Atomic Gains Docs your default editor](docs/Guide.md#set-as-default-editor)**
 
 This is a public beta. Keep a copy of important files. Windows may show an unknown publisher warning. Mac builds have no Apple notarization.
 
@@ -10,19 +10,27 @@ This is a public beta. Keep a copy of important files. Windows may show an unkno
 
 Write and format a Word document, add pictures and tables, find and replace text, then export a PDF. Check spelling as you type and see word counts for the whole document or a selection.
 
-![Folio editing A weekend on the coast, an illustrated Word article with live word count](docs/document.png)
+![Atomic Gains Docs editing A weekend on the coast, an illustrated Word article with live word count](docs/document.png)
+
+### Picture layouts
+
+Choose **Picture** or **Insert → Image**. Fill the entire page, stretch a picture between margins or crop it to fill without changing its proportions. Nine illustrated choices show how text flows. Select a picture and choose **Picture layout** to change it later.
 
 ## PDF reader and editor
 
 Fill in a form, save a signature, replace short text, annotate and redact. Combine PDFs, split or extract pages and recognise text in scans. Open **Tools → Advanced PDF** for the embedded [PdfCraft](https://github.com/storytold/pdfcraft) workbench. [PDF tools and limits](docs/PDF-tools.md)
 
-![A Lake House invitation open in Folio with fillable name, email and guest fields](docs/pdf.png)
+![A Lake House invitation open in Atomic Gains Docs with fillable name, email and guest fields](docs/pdf.png)
 
 ## PPTX reader and editor
 
 Edit PowerPoint slides, pictures, shapes, tables and speaker notes. Insert charts, reorder slides, set transitions and present. Save a slide as a PNG or print the deck to PDF.
 
-![Chasing light, a five-slide photography presentation with an alpine cover and speaker notes in Folio](docs/presentation.png)
+![Chasing light, a five-slide photography presentation with an alpine cover and speaker notes in Atomic Gains Docs](docs/presentation.png)
+
+## Full-page pictures and text wrapping
+
+![Choosing a full-page picture in Atomic Gains Docs](docs/picture-layout.png)
 
 ## AI Writing Checker
 
@@ -30,7 +38,7 @@ Choose **AI Writing Checker** on the home screen to paste text or open a `.txt` 
 
 Pattern Check 3.3 shows how wording, style and rhythm contribute to the score. Review individual examples, preview a wording change and compare drafts without changing your file. The model needs at least 80 counted English words. Scores measure resemblance and cannot establish authorship. [Using the checker](docs/Guide.md#ai-writing-checker)
 
-![Folio’s AI Writing Checker showing a travel article alongside its wording, style and rhythm scores](docs/ai-check.png)
+![Atomic Gains Docs’s AI Writing Checker showing a travel article alongside its wording, style and rhythm scores](docs/ai-check.png)
 
 ## Review repeated AI phrases
 
@@ -40,29 +48,29 @@ Choose **AI phrases** next to Spelling in Word or in the PDF and presentation to
 
 ## On your phone
 
-In **On this device**, tap **…** beside a file to download the current version or open the previous save as a new copy. When two tabs edit the same file, Folio keeps both versions. In Advanced PDF, use **File → Save → Keep on device** for a separate PDF in your list.
+In **On this device**, tap **…** beside a file to download the current version or open the previous save as a new copy. When two tabs edit the same file, Atomic Gains Docs keeps both versions. In Advanced PDF, use **File → Save → Keep on device** for a separate PDF in your list.
 
-Open [Folio Mobile](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) in Safari on iPhone or Chrome on Android. Use **Add to Home Screen** or **Install app**. Launch the installed app once while connected, then wait for **Offline ready**. Use **Save → Download a copy** to keep your changes in Files. [Phone instructions](docs/Guide.md#iphone-and-android)
+Open [Atomic Gains Docs Mobile](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) in Safari on iPhone or Chrome on Android. Use **Add to Home Screen** or **Install app**. Launch the installed app once while connected, then wait for **Offline ready**. Use **Save → Download a copy** to keep your changes in Files. [Phone instructions](docs/Guide.md#iphone-and-android)
 
 <p align="center"><img src="docs/home.png" width="30%" alt="Phone home screen"> <img src="docs/word-count.png" width="30%" alt="Document and selection counts"> <img src="docs/mobile-slides.png" width="30%" alt="Editing a presentation on a phone"></p>
 
 ## On your computer
 
-In **Settings → Windows integration**, check which app will open DOCX, PDF and PPTX files. A check mark means this copy of Folio is the default. Choose **Open Default Apps** to change it in Windows.
+In **Settings → Windows integration**, check which app will open DOCX, PDF and PPTX files. A check mark means this copy of Atomic Gains Docs is the default. Choose **Open Default Apps** to change it in Windows.
 
 Open [Releases](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor/releases) and choose the file for your computer under **Assets**. The source code archives are for developers.
 
 | Platform | File | Getting started |
 | --- | --- | --- |
-| Windows x64 | `Folio-3.6-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Make Folio the default** to register it. |
-| Mac with Apple silicon | `Folio-3.6-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Folio.app to Applications. |
-| Mac with Intel | `Folio-3.6-macOS-Intel.zip` | Expand the ZIP in Finder and move Folio.app to Applications. |
+| Windows x64 | `Atomic-Gains-Docs-3.7-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
+| Mac with Apple silicon | `Atomic-Gains-Docs-3.7-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Mac with Intel | `Atomic-Gains-Docs-3.7-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
 
 Windows uses .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime. The Mac build includes Electron and targets macOS 13 or newer. Check **Apple menu → About This Mac** for the processor. The Mac builds use ad hoc signatures without a Developer ID or Apple notarization. The Windows executable has no publisher certificate. Read [the installation guide](docs/Guide.md) before using a downloaded build.
 
 ## Local files and signatures
 
-Folio keeps desktop versions and recovery files locally. Desktop signature libraries use the operating system's encryption service. On a phone, the browser stores working copies and saved marks. Exported documents may contain readable signatures.
+Atomic Gains Docs keeps desktop versions and recovery files locally. Desktop signature libraries use the operating system's encryption service. On a phone, the browser stores working copies and saved marks. Exported documents may contain readable signatures.
 
 ## Spelling and word count
 
@@ -70,7 +78,7 @@ Folio keeps desktop versions and recovery files locally. Desktop signature libra
 
 ## Compatibility
 
-The input limit is 64 MiB on desktop and 24 MiB on phones. Start with a copy of an important file. Fonts, complex layouts, embedded objects, advanced animation, charts and unsupported Office features can render or save differently. PPTX PDF export creates one image per slide, including hidden slides. Folio does not run Office macros. Review OCR output for errors. PDF signatures are visual marks without certificate-based identity protection. See [the full guide](docs/Guide.md) for details.
+The input limit is 64 MiB on desktop and 24 MiB on phones. Start with a copy of an important file. Fonts, complex layouts, embedded objects, advanced animation, charts and unsupported Office features can render or save differently. PPTX PDF export creates one image per slide, including hidden slides. Atomic Gains Docs does not run Office macros. Review OCR output for errors. PDF signatures are visual marks without certificate-based identity protection. See [the full guide](docs/Guide.md) for details.
 
 ## Build from source
 
@@ -111,7 +119,7 @@ Install the Python requirements, run `npm ci --ignore-scripts`, `python src/asse
 
 ### Advanced PDF and offline commands
 
-The first build downloads the official PdfCraft web archive and verifies its SHA-256. To build offline after installing dependencies, keep the verified `build/pdfcraft-web-0.23.2.zip` in place. Folio includes the application, English OCR data and the additional OCR models locally. See [third-party terms](NOTICE.md).
+The first build downloads the official PdfCraft web archive and verifies its SHA-256. To build offline after installing dependencies, keep the verified `build/pdfcraft-web-0.23.2.zip` in place. Atomic Gains Docs includes the application, English OCR data and the additional OCR models locally. See [third-party terms](NOTICE.md).
 
 After installing the Python requirements, run `python tools/folio_pdf.py --help`. The [command examples](docs/PDF-tools.md#command-line) include batch operations that require no desktop session.
 
@@ -123,6 +131,6 @@ Start with the [code map](docs/Architecture.md) and [contributing guide](CONTRIB
 
 ## Commercial use and licence
 
-You can use Folio commercially, fork it, modify it, sell copies and include its code in open-source or closed-source products. The [ISC licence](LICENSE) lets you do this without paying us or asking for permission. Keep the copyright and permission notices in every copy.
+You can use Atomic Gains Docs commercially, fork it, modify it, sell copies and include its code in open-source or closed-source products. The [ISC licence](LICENSE) lets you do this without paying us or asking for permission. Keep the copyright and permission notices in every copy.
 
-The ISC licence covers Folio's own code. The [Pattern Check model weights](src/pattern/CREDITS.txt) carry CC BY-SA 4.0 terms. Third-party editors, runtimes, fonts, dictionaries and other components retain their own terms. Keep the applicable [third-party notices](NOTICE.md) with your distribution.
+The ISC licence covers Atomic Gains Docs's own code. The [Pattern Check model weights](src/pattern/CREDITS.txt) carry CC BY-SA 4.0 terms. Third-party editors, runtimes, fonts, dictionaries and other components retain their own terms. Keep the applicable [third-party notices](NOTICE.md) with your distribution.

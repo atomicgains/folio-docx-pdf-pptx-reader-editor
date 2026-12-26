@@ -237,7 +237,7 @@ def run(engine, url):
         print(engine.name,"PASS nested outline, attachment, named destination, link and layer",flush=True)
         press("Keep on device")
         page.get_by_text("Copy saved",exact=True).wait_for()
-        press("Back to Folio")
+        press("Back to Atomic Gains Docs")
         press("Leave this copy")
         print(engine.name, "PASS offline advanced PDF handoff, edited field and export",flush=True)
         def tools(name):
@@ -254,12 +254,12 @@ def run(engine, url):
         tools("Extract pages")
         page.get_by_label("Page numbers or ranges").fill("2")
         press("Extract pages")
-        extract = PdfReader(download_copy("Folio-selection.pdf"))
+        extract = PdfReader(download_copy("Atomic-Gains-Docs-selection.pdf"))
         assert len(extract.pages) == 1 and "Schedule" in extract.pages[0].extract_text()
         press("Close PDF tools")
         tools("Split PDF")
         press("Split PDF")
-        with ZipFile(download_copy("Folio-pages.zip")) as archive:
+        with ZipFile(download_copy("Atomic-Gains-Docs-pages.zip")) as archive:
             assert archive.testzip() is None and len(archive.namelist()) == 2
         press("Close PDF tools")
         tools("Recognize text")
@@ -267,7 +267,7 @@ def run(engine, url):
         press("Recognize text")
         page.get_by_label("Recognized text").wait_for(timeout=60000)
         assert "Schedule" in page.get_by_label("Recognized text").input_value()
-        scan = PdfReader(download_copy("Folio-searchable-2.pdf"))
+        scan = PdfReader(download_copy("Atomic-Gains-Docs-searchable-2.pdf"))
         assert "Schedule" in scan.pages[0].extract_text()
         def check_size(sheet):
             size = (round(sheet.mediabox.width), round(sheet.mediabox.height))
@@ -278,16 +278,16 @@ def run(engine, url):
         press("All pages")
         press("Recognize text")
         page.get_by_label("Recognized text").wait_for(timeout=90000)
-        full=PdfReader(download_copy("Folio-searchable-pages.pdf"))
+        full=PdfReader(download_copy("Atomic-Gains-Docs-searchable-pages.pdf"))
         assert len(full.pages)==2 and "Schedule" in full.pages[1].extract_text()
         for sheet in full.pages:
             check_size(sheet)
         press("Close PDF tools")
         tools("Recognize text")
-        page.get_by_label("Scan multiple PDFs").set_input_files([path/"Folio-selection.pdf",path/"Folio-searchable-2.pdf"])
+        page.get_by_label("Scan multiple PDFs").set_input_files([path/"Atomic-Gains-Docs-selection.pdf",path/"Atomic-Gains-Docs-searchable-2.pdf"])
         press("Recognize text")
         page.get_by_label("Recognized text").wait_for(timeout=90000)
-        with ZipFile(download_copy("Folio-searchable-files.zip")) as batch:
+        with ZipFile(download_copy("Atomic-Gains-Docs-searchable-files.zip")) as batch:
             assert len(batch.namelist())==2
             for name in batch.namelist():
                 sheet = PdfReader(BytesIO(batch.read(name))).pages[0]
@@ -303,7 +303,7 @@ def run(engine, url):
         print(engine.name, "PASS OCR on all pages and multiple files",flush=True)
         print(engine.name, "PASS extract, split and offline OCR with searchable text", flush=True)
         tools("Combine PDFs")
-        page.get_by_label("PDFs to combine").set_input_files(str(path / "Folio-selection.pdf"))
+        page.get_by_label("PDFs to combine").set_input_files(str(path / "Atomic-Gains-Docs-selection.pdf"))
         press("Combine PDFs")
         page.locator(".pdfTools").wait_for(state="detached")
         tools("Document properties")
@@ -323,6 +323,35 @@ def run(engine, url):
         capture.value.save_as(stored)
         assert stored.read_bytes() == advanced.read_bytes()
         print(engine.name, "PASS separate on-device advanced PDF is byte-identical", flush=True)
+
+        # Exercise the shipped, offline image picker and inspect the saved
+        # Word drawing. This also catches drift in the build-time adapter.
+        press("Blank document")
+        page.locator(".docx-page").first.wait_for()
+        with page.expect_file_chooser() as picked:
+            press("Insert picture")
+        picked.value.set_files("build/icon-192.png")
+        pic = page.get_by_role("dialog", name="Insert picture", exact=True)
+        pic.get_by_role("button", name="Full page", exact=True).tap()
+        assert pic.evaluate("el=>el.scrollWidth<=el.clientWidth")
+        shot("picture-layout")
+        pic.get_by_role("button", name="Insert picture", exact=True).tap()
+        page.locator(".docx-drawing-ready").first.wait_for()
+        press("Picture layout")
+        press("Inside margins")
+        press("Apply layout")
+        page.get_by_role("dialog", name="Picture layout").wait_for(state="hidden")
+        from xml.etree import ElementTree as ET
+        with ZipFile(save("picture.docx")) as z:
+            tree = ET.fromstring(z.read("word/document.xml"))
+            drawing = tree.find(".//{*}anchor")
+            assert drawing is not None and drawing.get("behindDoc") in ("1","true")
+            pg, mar = tree.find(".//{*}pgSz"), tree.find(".//{*}pgMar")
+            def twips(el,n):
+                return int(el.get(pg.tag.split("}")[0]+"}"+n))
+            assert int(drawing.find("{*}extent").get("cx")) == (twips(pg,"w")-twips(mar,"left")-twips(mar,"right"))*635
+            assert drawing.find("{*}positionH").get("relativeFrom")=="page"
+        print(engine.name, "PASS offline picture placement and saved DOCX",flush=True)
 
         for ext in ('docx','pdf','pptx'):
             check_phrases(page, path, ext)
