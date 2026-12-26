@@ -328,6 +328,8 @@ def run(engine, url):
         # Word drawing. This also catches drift in the build-time adapter.
         press("Blank document")
         page.locator(".docx-page").first.wait_for()
+        # The first canvas can paint before onReady attaches the Word commands.
+        page.locator(".phoneSave:enabled").wait_for()
         with page.expect_file_chooser() as picked:
             press("Insert picture")
         picked.value.set_files("build/icon-192.png")

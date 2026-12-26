@@ -85,6 +85,7 @@ export function usePictures(ed, toast) {
   const button = (
     <button
       type="button"
+      disabled={!ed}
       className={'pictureTool' + (active ? ' selected' : '')}
       title={label}
       aria-label={label}
