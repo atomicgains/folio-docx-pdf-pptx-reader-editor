@@ -419,12 +419,13 @@ function* slidePassages(editor) {
 // backwards drags. Reading the package avoids touching the system clipboard.
 function selectedSlideText(editor) {
   const notes = window.getSelection()
-  if (
-    notes &&
-    !notes.isCollapsed &&
-    notes.anchorNode?.parentElement?.closest('.slideSurface [contenteditable=true]')
-  )
-    return notes.toString()
+  // The notes pane uses plaintext-only editing. Check both endpoints so a
+  // drag from outside the editor cannot pull unrelated page text into a report.
+  if (notes?.rangeCount && !notes.isCollapsed) {
+    const container = notes.getRangeAt(0).commonAncestorContainer
+    const element = container.nodeType === Node.ELEMENT_NODE ? container : container.parentElement
+    if (element?.isContentEditable && element.closest('.slideSurface')) return notes.toString()
+  }
   const active = document.activeElement
   if (active?.matches('.slideSurface textarea') && active.selectionStart !== active.selectionEnd)
     return active.value.slice(active.selectionStart, active.selectionEnd)
