@@ -162,7 +162,7 @@ function localAssets() {
       !(
         ['png', 'jpg', 'jpeg', 'pdf', 'zip', 'txt'].includes(ext) ||
         (state.ext === 'pdf' && ['docx', 'pptx', 'xlsx'].includes(ext)) ||
-        (state.ext === 'docx' && ['epub', 'md'].includes(ext)) ||
+        (state.ext === 'docx' && ['epub', 'md', 'docx', 'json'].includes(ext)) ||
         (state.ext === 'pptx' && ['mp4', 'webm'].includes(ext))
       )
     ) {

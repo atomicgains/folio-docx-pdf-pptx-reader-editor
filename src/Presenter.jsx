@@ -1,3 +1,5 @@
+import Audience from './Audience'
+import { timings, rehearsalText } from './rehearsal.mjs'
 import React, { useEffect, useRef, useState } from 'react'
 import { exportSlidePng, notesText } from '@pptx-editor.dev/core/editor'
 import {
@@ -56,8 +58,13 @@ function Stage({ editor, list, start, back, exit }) {
   const [delay, timing] = useState(0),
     [loop, repeat] = useState(false),
     [loaded, ready] = useState(false)
-  const [elapsed, tick] = useState(0),
+  const [timer] = useState(() => timings(list, start, performance.now()))
+  const [elapsed, tick] = useState(() => timer.read(performance.now())),
     [running, run] = useState(true)
+  const [pen, color] = useState('#f23541')
+  function snapshot() {
+    return timer.read(performance.now())
+  }
   const ink = useRef(null),
     dot = useRef(null),
     panel = useRef(null)
@@ -65,16 +72,9 @@ function Stage({ editor, list, start, back, exit }) {
   const [recording, record] = useState(false)
   useEffect(() => {
     if (!running) return
-    let start = performance.now()
-    const timer = setInterval(() => {
-      const seconds = Math.floor((performance.now() - start) / 1000)
-      if (seconds) {
-        start += seconds * 1000
-        tick((n) => n + seconds)
-      }
-    }, 500)
-    return () => clearInterval(timer)
-  }, [running])
+    const id = setInterval(() => tick(snapshot()), 500)
+    return () => clearInterval(id)
+  }, [running, timer])
   function jump(to) {
     if (to === list.length && !loop) {
       timing(0)
@@ -83,6 +83,8 @@ function Stage({ editor, list, start, back, exit }) {
     const dest = to >= list.length ? 0 : Math.max(0, to)
     if (dest !== at) {
       ready(false)
+      timer.move(dest, performance.now())
+      tick(snapshot())
       set(dest)
     }
     black('')
@@ -142,7 +144,7 @@ function Stage({ editor, list, start, back, exit }) {
       ctx.moveTo(x * c.width, y * c.height)
     }
     if (!c.hasPointerCapture(e.pointerId)) return
-    ctx.strokeStyle = '#f23541'
+    ctx.strokeStyle = pen
     ctx.lineWidth = 5
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
@@ -155,7 +157,7 @@ function Stage({ editor, list, start, back, exit }) {
   return (
     <div className="agStage" ref={panel}>
       <div className="agStageBar">
-        <button disabled={recording} onClick={back}>
+        <button disabled={recording} onClick={() => back(snapshot())}>
           Setup
         </button>
         <button aria-label="Previous slide" onClick={() => jump(at - 1)} disabled={!at}>
@@ -178,18 +180,29 @@ function Stage({ editor, list, start, back, exit }) {
         <button aria-pressed={notes} onClick={() => view(!notes)}>
           Notes
         </button>
-        <button onClick={() => run(!running)}>
+        <button
+          onClick={() => {
+            timer.pause(running, performance.now())
+            tick(snapshot())
+            run(!running)
+          }}
+        >
           <Timer size={15} />
-          {clock(elapsed)} {running ? 'Pause' : 'Start'}
+          {clock(Math.floor(elapsed.total / 1000))} {running ? 'Pause' : 'Start'}
         </button>
         <button
           onClick={() => {
             run(false)
-            tick(0)
+            timer.reset(performance.now())
+            tick(snapshot())
           }}
         >
           Reset
         </button>
+        <button title="Save time and visit count per slide" onClick={() => saveTime(snapshot())}>
+          Timings
+        </button>
+        <Audience panel={panel} ratio={ratio} loaded={loaded} index={i} />
         <SlideRecording panel={panel} ratio={ratio} loaded={loaded} onState={record} />
         <button disabled={recording} onClick={exit} aria-label="End rehearsal">
           <X size={19} />
@@ -217,6 +230,7 @@ function Stage({ editor, list, start, back, exit }) {
         </div>
         {notes && (
           <aside>
+            <small>This slide {clock(Math.floor(elapsed.current / 1000))}</small>
             <strong>Speaker notes</strong>
             <p>{notesText(s.store.package, i) || 'No notes for this slide.'}</p>
             {next != null && (
@@ -242,6 +256,21 @@ function Stage({ editor, list, start, back, exit }) {
         <button aria-pressed={mode === 'pen'} onClick={() => select('pen')}>
           <PenLine size={16} /> Pen
         </button>
+        <select
+          aria-label="Ink color"
+          value={pen}
+          onChange={(e) => {
+            color(e.target.value)
+            select('pen')
+          }}
+        >
+          <option value="#f23541">Red</option>
+          <option value="#1962ea">Blue</option>
+          <option value="#14885b">Green</option>
+          <option value="#ffbe24">Gold</option>
+          <option value="#ffffff">White</option>
+          <option value="#121826">Black</option>
+        </select>
         <button onClick={clear}>
           <Eraser size={16} /> Clear
         </button>
@@ -284,7 +313,11 @@ function Stage({ editor, list, start, back, exit }) {
     </div>
   )
 }
+function saveTime(stats) {
+  download(new File([rehearsalText(stats)], 'Rehearsal-times.txt', { type: 'text/plain;charset=utf-8' }))
+}
 export default function Presenter({ editor, close }) {
+  const [last, setLast] = useState(null)
   const [snap] = useState(() => editor.snapshot())
   const [range, setRange] = useState('1-' + snap.slides.length),
     [hidden, include] = useState(false)
@@ -349,7 +382,15 @@ export default function Presenter({ editor, close }) {
       }}
     >
       {stage ? (
-        <Stage editor={editor} {...stage} back={() => start(null)} exit={close} />
+        <Stage
+          editor={editor}
+          {...stage}
+          back={(stats) => {
+            setLast(stats)
+            start(null)
+          }}
+          exit={close}
+        />
       ) : (
         <>
           <header>
@@ -384,6 +425,10 @@ export default function Presenter({ editor, close }) {
                 Save it before leaving. Speaker notes stay out of the video.
               </p>
               <p>
+                Choose Timings to save your pace or Setup to review it. On supported devices, move
+                Audience view to another screen to show only the slide and ink.
+              </p>
+              <p>
                 Use arrow keys to move, N for notes, L for the laser, P for the pen, E to clear, B or W
                 to blank the screen. Ink clears when you change slides. Use Present in the editor for
                 native transitions.
@@ -396,6 +441,32 @@ export default function Presenter({ editor, close }) {
                   From current slide
                 </button>
               </div>
+              {last && (
+                <details className="agReport">
+                  <summary>Last rehearsal ({clock(Math.floor(last.total / 1000))})</summary>
+                  <button className="secondary" onClick={() => saveTime(last)}>
+                    Save rehearsal times
+                  </button>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Slide</th>
+                        <th>Seconds</th>
+                        <th>Visits</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {last.rows.map((r) => (
+                        <tr key={r.slide}>
+                          <td>{r.slide}</td>
+                          <td>{(r.ms / 1000).toFixed(1)}</td>
+                          <td>{r.visits}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
+              )}
               <h3>Print and share</h3>
               <div className="agGrid">
                 <label>

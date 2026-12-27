@@ -79,9 +79,12 @@ export function epub(parts, title, identifier, modified) {
   })
 }
 
-export function spreadsheet(pages) {
+export function spreadsheet(pages, mode = 'lines') {
+  const sep = { tabs: '\t', spaces: / {2,}|\t+/, pipe: '|', comma: ',', semicolon: ';' }[mode]
+  let columns = 1,
+    cells = 0
   // Literal inline strings stop formula characters from becoming executable.
-  // Keep each printed line in a single text cell.
+  // At most 24 data cells per line so all references stay within A through Z.
   const row = (n, values) =>
     '<row r="' +
     n +
@@ -98,13 +101,24 @@ export function spreadsheet(pages) {
       )
       .join('') +
     '</row>'
-  const rows = [row(1, ['Page', 'Line', 'Text'])]
+  const rows = ['']
   for (const { page, text } of pages)
     for (const [i, s] of text.split(/\r\n?|\n/).entries()) {
       if (rows.length > 50000 || s.length > 32767)
         throw Error('Export a smaller range or use plain text.')
-      if (s.trim()) rows.push(row(rows.length + 1, [page, i + 1, s]))
+      if (s.trim()) {
+        const parts = sep ? s.split(sep, 25) : [s]
+        if (parts.length > 24 || (cells += parts.length + 2) > 200000)
+          throw Error('Too many columns or cells. Use fewer pages or a different separator.')
+        columns = Math.max(columns, parts.length)
+        rows.push(row(rows.length + 1, [page, i + 1, ...parts]))
+      }
     }
+  rows[0] = row(1, [
+    'Page',
+    'Line',
+    ...Array.from({ length: columns }, (_, i) => (columns === 1 ? 'Text' : 'Column ' + (i + 1))),
+  ])
   const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
   const rel = (kind, path) =>
     strToU8(
@@ -128,9 +142,14 @@ export function spreadsheet(pages) {
     'xl/worksheets/sheet1.xml': strToU8(
       '<worksheet xmlns="' +
         ns +
-        '"><cols><col min="3" max="3" width="90" customWidth="1"/></cols><sheetData>' +
+        '"><cols><col min="3" max="' +
+        (columns + 2) +
+        '" width="' +
+        (columns > 1 ? 24 : 90) +
+        '" customWidth="1"/></cols><sheetData>' +
         rows.join('') +
-        '</sheetData><autoFilter ref="A1:C' +
+        '</sheetData><autoFilter ref="A1:' +
+        String.fromCharCode(66 + columns) +
         rows.length +
         '"/></worksheet>'
     ),

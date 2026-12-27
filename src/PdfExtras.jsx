@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react'
 import {
   Accessibility,
+  Printer,
+  Languages,
+  ImagePlus,
   Sheet,
   Stamp,
   Hash,
@@ -23,6 +26,9 @@ export const pdfExtras = [
   ['number', 'Headers and footers', 'Add page numbers, dates or custom labels', Hash],
   ['bates', 'Bates numbering', 'Sequential case IDs with a prefix and suffix', Stamp],
   ['watermark', 'Watermark', 'Set text, color, size, angle and transparency', Droplets],
+  ['logo', 'Image watermark', 'Place a logo or photo on selected pages', ImagePlus],
+  ['print', 'Print check', 'Page sizes, bleed, unembedded fonts and image colors', Printer],
+  ['readingInfo', 'Set title and language', 'Adjust the PDF title and reading language', Languages],
   ['compare', 'Compare PDFs', 'Check text and page appearance against another file', FileDiff],
   ['compact', 'Compress PDF', 'Make a flattened image copy for sharing', Minimize2],
   ['access', 'Accessibility check', 'Title, language, tags and missing page text', Accessibility],
@@ -49,11 +55,17 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
     digits: '6',
     size: water ? '52' : '11',
     color: water ? '#285da9' : '#21324c',
-    opacity: water ? '22' : '100',
-    tilt: '35',
+    opacity: water || tool === 'logo' ? '22' : '100',
+    tilt: tool === 'logo' ? '0' : '35',
     position: 'bottom-center',
     density: tool === 'compact' ? '1.5' : '2',
     quality: '78',
+    batch: [],
+    separator: 'lines',
+    docTitle: '',
+    language: '',
+    logoPosition: 'center-center',
+    scale: '45',
     gray: false,
     image: 'png',
   }))
@@ -67,6 +79,15 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
         set({ ...options, [key]: e.target.value })
       },
     }
+  }
+  function updateBatch(batch) {
+    save(null)
+    if (batch.length > 10) {
+      fail('Choose no more than ten additional files.')
+      return
+    }
+    fail('')
+    set({ ...options, batch })
   }
   async function run(e) {
     e.preventDefault()
@@ -112,7 +133,31 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
   return (
     <form onSubmit={run}>
       <fieldset disabled={!!busy}>
-        {tool === 'compare' ? (
+        {tool === 'readingInfo' ? (
+          <>
+            <p>
+              Save a separate PDF with a readable title and a language for screen readers. Leave either
+              field empty to keep its value. This does not add structure tags or change the page text.
+              Digital signatures can become invalid.
+            </p>
+            <label>
+              Document title
+              <input maxLength={300} {...field('docTitle')} />
+            </label>
+            <label>
+              Reading language
+              <input list="agLanguages" placeholder="en-US" maxLength={63} {...field('language')} />
+            </label>
+            <datalist id="agLanguages">
+              {['en-US', 'en-GB', 'es', 'fr', 'de', 'it', 'pt-BR', 'ja', 'zh-Hans', 'ar', 'hi'].map(
+                (k) => (
+                  <option key={k} value={k} />
+                )
+              )}
+            </datalist>
+            <small>Use a language tag such as en-US for US English or es for Spanish.</small>
+          </>
+        ) : tool === 'compare' ? (
           <>
             <p>
               Compare the same page numbers in two PDFs. An inserted page may shift the rest. Small
@@ -136,6 +181,67 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
           <label>
             Pages (1 to {pages})<input required {...field('range')} placeholder="1, 3-5" />
           </label>
+        )}
+        {tool === 'print' && (
+          <p>
+            Check visible page sizes, trim and bleed, font files, image color spaces and annotations.
+            This report covers resource declarations. Ask your printer to verify the final artwork.
+          </p>
+        )}
+        {tool === 'logo' && (
+          <>
+            <p>
+              Choose a PNG or JPEG up to 8 MB. The image stays proportional and only appears on the
+              selected pages. The copy keeps all pages. Digital signatures can become invalid.
+            </p>
+            <label>
+              Logo or picture
+              <input
+                type="file"
+                accept="image/png,image/jpeg"
+                required
+                onChange={(e) => {
+                  pick(e.target.files[0])
+                  save(null)
+                  fail('')
+                }}
+              />
+            </label>
+            <div className="agGrid">
+              <label>
+                Logo position
+                <select {...field('logoPosition')}>
+                  {[
+                    'top-left',
+                    'top-center',
+                    'top-right',
+                    'center-left',
+                    'center-center',
+                    'center-right',
+                    'bottom-left',
+                    'bottom-center',
+                    'bottom-right',
+                  ].map((k) => (
+                    <option key={k} value={k}>
+                      {k === 'center-center' ? 'center' : k.replace('-', ' ')}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Fit within (%)
+                <input type="number" min={5} max={100} required {...field('scale')} />
+              </label>
+              <label>
+                Opacity (%)
+                <input type="number" min={5} max={100} required {...field('opacity')} />
+              </label>
+              <label>
+                Angle (degrees)
+                <input type="number" min={-90} max={90} required {...field('tilt')} />
+              </label>
+            </div>
+          </>
         )}
         {mark && (
           <>
@@ -164,6 +270,55 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
                   <input type="number" min={1} max={12} required {...field('digits')} />
                 </label>
               </div>
+            )}
+            {tool === 'bates' && (
+              <details className="agReport">
+                <summary>Continue numbering across PDFs ({options.batch.length} added)</summary>
+                <p>
+                  The range above applies to this document. Number all pages of the next PDFs in the
+                  order shown. A ZIP contains numbered copies and a list of ranges. Up to ten extra PDFs,{' '}
+                  {maxBytes / 1048576} MB combined.
+                </p>
+                <label>
+                  Additional PDFs
+                  <input
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    multiple
+                    onChange={(e) => {
+                      updateBatch([...options.batch, ...e.target.files])
+                      e.target.value = ''
+                    }}
+                  />
+                </label>
+                {options.batch.map((f, i) => (
+                  <div key={i} className="agRow">
+                    <span className="grow" style={{ overflowWrap: 'anywhere' }}>
+                      {i + 2}. {f.name}
+                    </span>
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={!i}
+                      onClick={() => {
+                        const a = options.batch.slice()
+                        a.splice(i, 1)
+                        a.splice(i - 1, 0, f)
+                        updateBatch(a)
+                      }}
+                    >
+                      Move up
+                    </button>
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() => updateBatch(options.batch.filter((_, k) => k !== i))}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </details>
             )}
             {!water && (
               <div className="agGrid">
@@ -222,10 +377,23 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
           </p>
         )}
         {tool === 'xlsx' && (
-          <p>
-            Extract text into a filterable workbook with page, line and text columns. Source table
-            columns are not reconstructed.
-          </p>
+          <>
+            <label>
+              Split text into columns
+              <select {...field('separator')}>
+                <option value="lines">Keep each line together</option>
+                <option value="spaces">Two or more spaces or a tab</option>
+                <option value="tabs">Tab</option>
+                <option value="pipe">Vertical bar (|)</option>
+                <option value="semicolon">Semicolon</option>
+                <option value="comma">Comma</option>
+              </select>
+            </label>
+            <p>
+              Each line keeps its page and line number. Splitting uses the exact separators in the text
+              layer, including those inside quotes. Check the resulting columns before using them.
+            </p>
+          </>
         )}
         {tool === 'docx' && (
           <p>
@@ -297,7 +465,13 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
         </p>
         {!result && (
           <button className="primary" type="submit">
-            {tool === 'compare' ? 'Compare files' : tool === 'speak' ? 'Prepare text' : 'Create copy'}
+            {tool === 'print'
+              ? 'Run print check'
+              : tool === 'compare'
+                ? 'Compare files'
+                : tool === 'speak'
+                  ? 'Prepare text'
+                  : 'Create copy'}
           </button>
         )}
       </fieldset>
@@ -312,7 +486,7 @@ export default function PdfExtras({ tool, viewer, pages, maxBytes, progress, bus
       {error && <p role="alert">{error}</p>}
       {result && tool !== 'speak' && (
         <div className="agStack">
-          {['access', 'compare'].includes(tool) && <div className="agDiff">{result.text}</div>}
+          {['access', 'compare', 'print'].includes(tool) && <div className="agDiff">{result.text}</div>}
           <button type="button" className="primary" onClick={() => download(result.output)}>
             Download {result.output.name}
           </button>

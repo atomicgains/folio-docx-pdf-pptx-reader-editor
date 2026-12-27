@@ -18,6 +18,7 @@ import Reading from './Reading'
 import { epub, markdownPaste, markdownText, exportContent } from './publishing.mjs'
 import { download } from '../mobile/files'
 
+import { reviewCopy, importSources, saveSources } from './reviewCopy.mjs'
 const choices = [
   ['Outline', Heading],
   ['Compare documents', FileDiff],
@@ -76,6 +77,20 @@ function Comparison({ ed, finish }) {
       setError(e.message || 'Could not compare these files.')
     } finally {
       setBusy(false)
+    }
+  }
+  const [reviewer, author] = useState('')
+  function redline() {
+    try {
+      const data = reviewCopy(report, reviewer)
+      download(
+        new File([data], 'Review-copy.docx', {
+          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        })
+      )
+      setError('')
+    } catch (e) {
+      setError(e.message)
     }
   }
   const current = report?.changes[at]
@@ -200,6 +215,28 @@ function Comparison({ ed, finish }) {
                   Save report
                 </button>
               </div>
+              {!ignore && !spaces && (
+                <>
+                  <div className="agRow">
+                    <label>
+                      Reviewer name
+                      <input
+                        maxLength={80}
+                        placeholder="Reviewer"
+                        value={reviewer}
+                        onChange={(e) => author(e.target.value)}
+                      />
+                    </label>
+                    <button className="secondary" onClick={redline}>
+                      Download tracked changes
+                    </button>
+                  </div>
+                  <small>
+                    Creates a separate text-only Word copy with revisions to accept or reject. Includes
+                    deleted text and the reviewer name.
+                  </small>
+                </>
+              )}
               {(ignore || spaces) && (
                 <small>Turn off text normalization and choose the file again to apply edits.</small>
               )}
@@ -214,13 +251,29 @@ const empty = { author: '', title: '', year: '', where: '', url: '' }
 function Sources({ list, setList, insert }) {
   const [style, setStyle] = useState('APA'),
     [fields, edit] = useState(empty)
+  const [info, message] = useState(''),
+    [loading, load] = useState(false)
+  async function restore(file) {
+    if (!file || loading) return
+    load(true)
+    try {
+      if (file.size > 4000000) throw Error('Choose a source list under 4 MB.')
+      const merged = importSources(await file.text(), list)
+      setList(merged)
+      message(merged.length - list.length + ' added. ' + merged.length + ' sources in this list.')
+    } catch (e) {
+      message(e instanceof SyntaxError ? 'Choose a valid citation list.' : e.message)
+    } finally {
+      load(false)
+    }
+  }
   const current = reference(fields, style)
   const valid = !!fields.title.trim()
   return (
     <>
       <p>
         Build plain-text citations for a book or web page. Check punctuation and italics before
-        publishing. Sources stay in this editing session.
+        publishing. Save your source list to reuse it in another document.
       </p>
       <div className="agGrid">
         {Object.entries({
@@ -252,7 +305,7 @@ function Sources({ list, setList, insert }) {
       <div className="agRow">
         <button
           className="secondary"
-          disabled={!valid || list.length >= 200}
+          disabled={loading || !valid || list.length >= 200}
           onClick={() => {
             setList([...list, fields])
             edit(empty)
@@ -262,7 +315,7 @@ function Sources({ list, setList, insert }) {
         </button>
         <button
           className="primary"
-          disabled={!valid || list.length >= 200}
+          disabled={loading || !valid || list.length >= 200}
           onClick={() => {
             if (!list.some((f) => reference(f, style).entry === current.entry))
               setList([...list, fields])
@@ -272,6 +325,32 @@ function Sources({ list, setList, insert }) {
           Insert citation
         </button>
       </div>
+      <div className="agRow">
+        <label>
+          Import sources
+          <input
+            disabled={loading}
+            type="file"
+            accept=".json,application/json"
+            onChange={(e) => {
+              restore(e.target.files[0])
+              e.target.value = ''
+            }}
+          />
+        </label>
+        <button
+          className="secondary"
+          disabled={!list.length || loading}
+          onClick={() =>
+            download(new File([saveSources(list)], 'Sources.json', { type: 'application/json' }))
+          }
+        >
+          Save sources
+        </button>
+      </div>
+      <small role="status">
+        {info || 'Imports merge with this list and skip duplicates. Save before closing the document.'}
+      </small>
       {list.map((item, i) => (
         <div className="agRow" key={i}>
           <span className="grow">{item.title}</span>
@@ -286,7 +365,11 @@ function Sources({ list, setList, insert }) {
           >
             Use as template
           </button>
-          <button className="secondary" onClick={() => setList(list.filter((_, k) => k !== i))}>
+          <button
+            className="secondary"
+            disabled={loading}
+            onClick={() => setList(list.filter((_, k) => k !== i))}
+          >
             Remove
           </button>
         </div>

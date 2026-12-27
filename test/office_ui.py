@@ -50,9 +50,22 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Server,directory='bui
                 label('Compare with').set_input_files(dict(name='other.txt',mimeType='text/plain',buffer=b'A fine morning.\nPlease call tomorrow.'))
                 p.locator('.agDiff').wait_for();check();shot('compare')
                 assert p.locator('.agDiff ins').inner_text()=='fine'
+                label('Reviewer name').fill('Draft team & editor')
+                redline=download(btn('Download tracked changes'))
+                with ZipFile(BytesIO(redline)) as z:
+                    doc=ET.fromstring(z.read('word/document.xml'))
+                    assert doc.find('.//{*}delText').text=='good'
+                    assert doc.find('.//{*}ins/{*}r/{*}t').text=='fine'
+                    assert 'Draft team & editor' in doc.find('.//{*}ins').attrib.values()
                 tap('Apply this change');p.locator('dialog[open]').wait_for(state='hidden')
                 tap('Document tools');tap('Citations');label('Author').fill('Joy Patel');label('Title').fill('Example');label('Year').fill('2026');tap('Insert citation')
-                tap('Document tools');tap('Citations');tap('Insert bibliography')
+                tap('Document tools');tap('Citations')
+                saved=download(btn('Save sources'))
+                assert b'Joy Patel' in saved
+                tap('Remove')
+                label('Import sources').set_input_files(dict(name='Sources.json',mimeType='application/json',buffer=saved))
+                p.get_by_text('1 added.',exact=False).first.wait_for()
+                tap('Insert bibliography')
                 tap('Document tools');tap('Building blocks');tap('Insert table')
                 p.locator('dialog[open]').wait_for(state='hidden')
                 tap('Document tools');tap('Publish and import')
@@ -67,6 +80,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Server,directory='bui
                     tree=ET.fromstring(f.read('word/document.xml'))
                     text=''.join(tree.itertext());print(text[:240])
                     assert tree.find('.//{*}tbl') is not None and 'Owner' in text and 'Newsletter' in text and 'fine' in text and 'Example.' in text and '(Patel, 2026)' in text
+                p.reload()
+                p.get_by_text('Offline ready',exact=True).wait_for()
+                picker(dict(name='Review.docx',mimeType='application/octet-stream',buffer=redline))
+                p.locator('.phoneSave:enabled').wait_for()
+                tap('Document tools');tap('Publish and import')
+                accepted=download(btn('Export Markdown'))
+                assert b'fine' in accepted and b'good' not in accepted
             elif test=='slides':
                 picker("build/assets/pitch.pptx")
                 p.locator('.phoneSave:enabled').wait_for()
@@ -76,7 +96,20 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Server,directory='bui
                 video=btn("Record slides").count()>0
                 if video:tap('Record slides')
                 tap('Notes');tap('Pen')
-                p.locator('.agFrame canvas').tap()
+                label('Ink color').select_option('#1962ea')
+                box=p.locator('.agFrame canvas').bounding_box()
+                p.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.5)
+                p.mouse.down()
+                p.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.5,steps=6)
+                p.mouse.up()
+                snap=download(btn('Save slide with ink'))
+                from PIL import Image
+                png=Image.open(BytesIO(snap)).convert('RGB')
+                assert png.width>=800
+                # Pointer positions on a phone viewport round to CSS pixels.
+                center=png.crop((png.width//2-16,png.height//2-24,png.width//2+16,png.height//2+24))
+                assert any(r<50 and 70<g<135 and b>205 for r,g,b in center.get_flattened_data())
+                shot('slide-ink')
                 assert p.locator('.agStage aside').is_visible()
                 tap('Black');tap('Resume presentation')
                 tap('Next slide');p.locator('.agFrame img[alt="Slide 2"]').wait_for()
@@ -92,7 +125,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Server,directory='bui
                     assert len(video_data)>500 and (video_data[:4]==bytes.fromhex("1a45dfa3") or b'ftyp' in video_data[:32])
                     (out/'recording.bin').write_bytes(video_data)
                     print('silent recording',len(video_data))
+                assert b'Slide\tSeconds\tVisits' in download(btn('Timings'))
                 tap('Setup')
+                p.locator('details.agReport summary').tap()
+                assert p.locator('details.agReport tbody tr').count()>=2
+                assert b'Rehearsal time' in download(btn('Save rehearsal times'))
                 p.get_by_role('textbox',name='Slides',exact=True).fill('1-2')
                 p.get_by_role('combobox',name='Handout layout').select_option('2notes')
                 tap('Create PDF handouts')
@@ -137,10 +174,35 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Server,directory='bui
                 p.get_by_label('Starting number').fill('748')
                 pdf=PdfReader(BytesIO(finish('Stamped-copy.pdf')))
                 assert 'CASE-000749' in pdf.pages[1].extract_text()
+                openTool('Bates numbering')
+                label('Starting number').fill('250')
+                p.locator('details.agReport summary').tap()
+                label('Additional PDFs').set_input_files('build/Layered sample.pdf')
+                with ZipFile(BytesIO(finish('Numbered-documents.zip'))) as batch:
+                    assert batch.testzip() is None
+                    second=PdfReader(BytesIO(batch.read('Document-02.pdf')))
+                    assert 'CASE-000252' in second.pages[0].extract_text()
+                    assert b'253' in batch.read('Numbering.txt')
                 openTool('Watermark')
                 p.get_by_label('Label text').fill('REVIEW')
                 data=finish('Stamped-copy.pdf')
                 assert 'REVIEW' in PdfReader(BytesIO(data)).pages[0].extract_text()
+                openTool('Image watermark')
+                label('Logo or picture').set_input_files('docs/ai-check.png')
+                p.get_by_role('combobox',name='Logo position').select_option('bottom-left')
+                label('Pages (1 to 2)').fill('2')
+                logo=PdfReader(BytesIO(finish('Image-watermark.pdf')))
+                assert len(logo.pages[1].images)>0 and len(logo.pages[0].images)==0
+                openTool('Set title and language')
+                label('Document title').fill('Workshop program')
+                label('Reading language').fill('en-US')
+                meta=PdfReader(BytesIO(finish('Reading-properties.pdf')))
+                assert meta.metadata.title=='Workshop program' and meta.trailer['/Root']['/Lang']=='en-US'
+                openTool('Print check')
+                tap('Run print check')
+                report=download(btn('Download Print-check.txt'))
+                assert b'Minimum bleed' in report and b'Page 2' in report
+                tap('Close PDF tools')
                 openTool('Compare PDFs')
                 label('Second PDF').set_input_files(dict(name='other.pdf',mimeType='application/pdf',buffer=data))
                 tap('Compare files')

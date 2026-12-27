@@ -1,5 +1,12 @@
 # Changes
 
+## 3.9.0-beta.1
+
+- **Word** lets you download a text-only DOCX with tracked insertions and deletions. Choose a reviewer name and accept or reject changes in a separate copy. Save and reimport citation lists.
+- **Slides** adds a rehearsal report with time and visits per slide, six pen colors and annotated PNG snapshots. When Picture in Picture is available, Audience view shows slides, pointer and ink in a floating window without your notes.
+- **PDF** adds logos and image watermarks, consecutive Bates numbering across files, title and language settings, and a print check for page sizes, bleed, fonts and image colors. When exporting to Excel, split text at spaces or other separators.
+- Everything runs on your device. Keep the originals and review exported copies, especially revisions, signatures and complex layouts.
+
 ## 3.8.0-beta.1
 
 - Compare Word drafts, find headings, add table templates and citations, change case, insert Markdown, and export text to EPUB or Markdown.

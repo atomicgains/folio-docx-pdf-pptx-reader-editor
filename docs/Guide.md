@@ -1,8 +1,8 @@
-# Atomic Gains Docs 3.8 user guide
+# Atomic Gains Docs 3.9 user guide
 
 ## Get started
 
-**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.8-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
+**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.9-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
 
 **Mac.** In the Apple menu choose About This Mac. Choose the Apple silicon ZIP for an Apple chip such as M1 or later, or the Intel ZIP for an Intel processor. Transfer the ZIP intact to the Mac. Double-click the ZIP in Finder and drag Atomic Gains Docs.app to Applications. Open it from Applications. macOS 13 or newer is required.
 
@@ -49,9 +49,9 @@ Choose Open file or press Ctrl+O on Windows or ⌘O on Mac. Select one or more l
 
 In Word open **Tools** or **Document tools** at the bottom. Swipe the bottom row sideways on a phone. Choose **Outline** to jump to a heading or insert a table of contents.
 
-- **Compare documents** checks the body text against another DOCX, Markdown or plain text file, up to 24 MB. Review additions and deletions with Previous and Next change. Save a text report. With both comparison options off, you can apply one unambiguous, single-paragraph replacement at a time. The open file changes only when you choose Apply. Check formatting and use Undo if necessary.
+- **Compare documents** checks the body text against another DOCX, Markdown or plain text file, up to 24 MB. Review additions and deletions with Previous and Next change. Save a text report. With both comparison options off, enter a reviewer name and click **Download tracked changes**. The new Word file contains body text and real insertions and deletions. Reviewers can accept or reject them. It omits source styling, images, comments and blank paragraphs. Deleted text and your reviewer name are visible to recipients. With both options off, you can apply one unambiguous, single-paragraph replacement at a time. The open file changes only when you choose Apply. Check formatting and use Undo if necessary.
 - **Building blocks** inserts an editable meeting agenda, project brief, email, checklist, decision record or research notes. Insert a table with column headings for a project, review, decision or meeting.
-- **Citations** prepares basic plain-text references in APA, MLA or Chicago style. Enter author, title, year, publisher and URL. Add sources as you go. Insert a bibliography before closing the document. The source list stays in memory during the session. Verify punctuation, names and italics.
+- **Citations** prepares basic plain-text references in APA, MLA or Chicago style. Enter author, title, year, publisher and URL. Add sources as you go. Use **Save sources** to keep your list as a JSON file. **Import sources** merges it into this session, skipping identical entries. The combined list can contain 200 sources. Citations and bibliographies in the document are plain text. Keep the list separately. Verify punctuation, names and italics.
 - **Change text** operates on a selection. Try title, sentence, upper or lower case, sorting, removing duplicate lines or cleaning up spacing. Preview it first. Replacing as plain text can remove mixed formatting.
 - **Symbols and dates** inserts a character or calendar date. **Read aloud** uses an installed voice when the browser can verify it runs on the device.
 - **Publish and import** inserts simple Markdown headings, bold, italic, strikethrough and bullets. Export a text-based EPUB or Markdown file with headings. Review notes, headers and footers before sharing. These exports omit pictures, page layout and rich formatting.
@@ -67,9 +67,11 @@ Choose **Blank slides** or **Project update** on Home, or open an existing PPTX 
 5. Click **Present** to begin at the current slide, or use the Slide Show menu to start at the beginning. Use the arrows to advance and Escape to finish.
 6. Save an editable .pptx with Save As. The image button exports one slide to PNG. The PDF button exports all slides as images without notes or animations. Hidden slides are included. Check the exported file before sharing.
 
-Choose **Presenter tools** for a timed rehearsal or a custom range such as 1, 3-5. Hidden slides are excluded by default. Use arrows to navigate, N to see speaker notes and the next slide, P for the pen, E to erase, L for a laser, and B or W to blank the screen. Notes are visible on the same display. Ink clears on slide changes. Auto-advance can loop. Use regular Present for animations.
+Choose **Presenter tools** for a timed rehearsal or a custom range such as 1, 3-5. Hidden slides are excluded by default. Use arrows to navigate, N to see speaker notes and the next slide, P for the pen, E to erase, L for a laser, and B or W to blank the screen. Notes are visible on the editor display. On devices with Picture in Picture, **Audience view** opens a floating window for just the slide, laser and ink. Move that window to the audience screen and check it before presenting. **Black** or **White** blanks both views. Select a pen color and choose **Save slide with ink** to download an annotated PNG before changing slides. Ink clears on slide changes. Auto-advance can loop. Use regular Present for animations.
 
 On devices with supported video recording, **Record slides** captures just the slide pictures, pointer and temporary ink. Choose **Stop recording** and **Save video** before leaving. The video is silent and excludes the camera, microphone and notes. Files use WebM or MP4 depending on the device. Record in short parts, up to about 24 MB on phones or 96 MB on desktop.
+
+**Timings** saves a tab-separated text report. **Setup** shows the most recent rehearsal while Presenter tools stays open. Time accumulates across repeated visits. Pause excludes breaks. Reset clears the running totals and pauses. A blank screen alone does not pause the timer.
 
 Select US Letter or A4 for PDF handouts. Choose slides per page, optional notes or ruled writing space, and orientation. Notes are included only when requested. Check the page range before sharing. Use **Export PNG slides** for a ZIP or **Export speaker notes** for text.
 
@@ -89,9 +91,15 @@ Choose **Tools** or press Ctrl+K on Windows or ⌘K on Mac. Combine PDFs, split 
 
 Under **Tools**, choose **Headers and footers**, **Bates numbering** or **Watermark**. Select pages, position, color and size. A separate PDF keeps all pages and marks only those you selected. Apply any redactions before exporting. Check forms, signatures, fields and protection in the exported copy.
 
+**Image watermark** places a JPEG or PNG on the selected pages. Choose a position, size, rotation and opacity. The image fits inside the visible area with a quarter-inch inset. Use images up to 8 MB and 16 megapixels.
+
+**Bates numbering** can continue across files. Expand **Continue numbering across PDFs** and add up to ten PDFs. Use **Move up** to put them in order. The range applies to your open file. Every page of each additional file is numbered. The ZIP contains numbered copies in order and a text index of number ranges. The combined batch must fit the file size limit. Use original unsigned files.
+
+**Print check** reports visible sizes, rotation, bleed beyond trim, font resources with no embedded file, image color spaces and annotations. Check the final proof with your printer. **Set title and language** saves a separate copy with a document title or a language tag such as en-US. These settings help reading software but do not add structure tags.
+
 **Compare PDFs** checks text and downscaled previews by page number. Page insertions can change every later comparison. **Accessibility check** flags missing titles, language, document structure and pages with no text. Review reading order, descriptions and contrast yourself.
 
-Export PDF text to DOCX as editable paragraphs, XLSX as indexed text lines, or plain text. Run OCR first on scans. **Export to PowerPoint** places each page as a single picture. **Export page images** saves a ZIP of PNGs or JPEGs. **Compress PDF** turns selected pages into JPEG images. It can reduce scans but removes interactive fields, text search, links and bookmarks. A small text PDF may get bigger.
+Export PDF text to DOCX as editable paragraphs, XLSX as indexed text lines, or plain text. For Excel, keep one cell per line or split at tabs, two or more spaces, commas, semicolons or vertical bars. Check the result against the PDF. Separators inside quotes count too. Exports allow 24 text columns plus page and line numbers. Run OCR first on scans. **Export to PowerPoint** places each page as a single picture. **Export page images** saves a ZIP of PNGs or JPEGs. **Compress PDF** turns selected pages into JPEG images. It can reduce scans but removes interactive fields, text search, links and bookmarks. A small text PDF may get bigger.
 
 **Advanced PDF** opens the current PDF, including edits, in a separate local PdfCraft workspace. Use it for layered files, attachments, document inspection, bookmarks, protection, detailed OCR review, multiple tabs and other advanced tools. On smaller screens use landscape and scroll the workspace. Use **File → Save** inside the workspace and then **Download PDF** in the Atomic Gains Docs bar. Confirm the copy has been saved before choosing **Back to Atomic Gains Docs**. Your regular Atomic Gains Docs document stays open separately. Advanced edits are not included in its recovery draft.
 
