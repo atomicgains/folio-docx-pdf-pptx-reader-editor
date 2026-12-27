@@ -21,8 +21,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyProduct("Atomic Gains Docs")]
 [assembly:AssemblyDescription("Atomic Gains Docs • Offline DOCX, PPTX and PDF editor")]
 [assembly:AssemblyCompany("Atomic Gains")]
-[assembly:AssemblyVersion("3.9.0.0")]
-[assembly:AssemblyFileVersion("3.9.0.0")]
+[assembly:AssemblyVersion("3.10.0.0")]
+[assembly:AssemblyFileVersion("3.10.0.0")]
 
 namespace Folio
 {

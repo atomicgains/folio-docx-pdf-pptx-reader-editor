@@ -1,5 +1,11 @@
 # Changes
 
+## 3.10.0-beta.1
+
+- Added **Word Stats** to DOCX, PDF and PPTX. Count repeated words and phrases in the full file or a selection offline.
+- Rank up to 100 entries used at least twice in each list for one, two, three and four or more words. Browse examples, go to the text in Word, filter, sort or copy the results.
+- Added automated checks for exact counts, long overlapping phrases, ranking and offline use across the three editors.
+
 ## 3.9.0-beta.1
 
 - **Word** lets you download a text-only DOCX with tracked insertions and deletions. Choose a reviewer name and accept or reject changes in a separate copy. Save and reimport citation lists.

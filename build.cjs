@@ -100,6 +100,14 @@ esbuild.buildSync({
   outfile: assets + 'pattern-worker.js',
   loader: { '.json': 'text' },
 })
+esbuild.buildSync({
+  entryPoints: ['src/wordStatsWorker.mjs'],
+  bundle: true,
+  minify: true,
+  target,
+  platform: 'browser',
+  outfile: assets + 'word-stats-worker.js',
+})
 esbuild
   .build({
     plugins: [require('./tools/picture-plugin.cjs')],
@@ -138,7 +146,7 @@ function finishApplication(bundle) {
   console.log('Home JS before opening a file:', cost, 'bytes')
   if (!qa && cost > 600000) throw Error('Home exceeds its startup budget. Inspect new imports.')
   let notices =
-    'Atomic Gains Docs 3.9 · Third-party notices\n\nAtomic Gains Docs combines the following components in a local build. JavaScript and styles are bundled and minified.\n'
+    'Atomic Gains Docs 3.10 · Third-party notices\n\nAtomic Gains Docs combines the following components in a local build. JavaScript and styles are bundled and minified.\n'
   notices += '\n' + fs.readFileSync('LICENSE', 'utf8') + '\n'
   notices +=
     '\n\n======== Pattern Check 3.3 / unchanged learned parameters ========\n' +
@@ -182,7 +190,7 @@ function finishApplication(bundle) {
   fs.writeFileSync(assets + 'notices.txt', notices)
   // Do not silently redistribute extra files from a working directory.
   const approved = new Set(
-    'pattern-worker.js blank.docx brief.docx deck.css embedpdf-worker.js embedpdf.wasm encoder-worker.js gb.aff gb.dic harfbuzz.wasm index.html letter.docx logo.png main.css main.js meeting.docx notices.txt pitch.pptx resume.docx slides.pptx us.aff us.dic viewer.js word.css'.split(
+    'word-stats-worker.js pattern-worker.js blank.docx brief.docx deck.css embedpdf-worker.js embedpdf.wasm encoder-worker.js gb.aff gb.dic harfbuzz.wasm index.html letter.docx logo.png main.css main.js meeting.docx notices.txt pitch.pptx resume.docx slides.pptx us.aff us.dic viewer.js word.css'.split(
       ' '
     )
   )
@@ -215,7 +223,7 @@ function finishApplication(bundle) {
       })
     fs.writeFileSync(
       dest + '/package.json',
-      JSON.stringify({ name: 'folio', productName: 'Folio', main: 'main.cjs', version: '3.9.0' })
+      JSON.stringify({ name: 'folio', productName: 'Folio', main: 'main.cjs', version: '3.10.0' })
     )
     fs.mkdirSync(dest + '/assets', { recursive: true })
     for (const f of fs.readdirSync(dest + '/assets'))

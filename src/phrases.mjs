@@ -84,12 +84,14 @@ export async function analyze(index, passages, signal) {
   return { rows: [...found.values()], total, hasText }
 }
 
-export function groupRows(rows, filter, byName) {
-  const groups = [[], [], [], [], []]
+export function groupRows(rows, filter, byName, stats = false) {
+  const groups = Array.from({ length: stats ? 4 : 5 }, () => [])
   const query = normalize(filter.trim()).replace(/\s+/gu, ' ')
   for (const row of rows) {
-    if (normalize(row.text).includes(query)) groups[Math.min(row.length, 5) - 1].push(row)
+    if (!query || normalize(row.text).includes(query) || row.fullText?.().includes(query))
+      groups[Math.min(row.length, groups.length) - 1].push(row)
   }
+  if (stats && !byName) return groups
   for (const group of groups) {
     group.sort((a, b) => (!byName && b.count - a.count) || a.text.localeCompare(b.text, 'en'))
   }
@@ -100,6 +102,6 @@ export function groupRows(rows, filter, byName) {
 export function copyTable(groups) {
   return [
     'Words\tPhrase\tUses',
-    ...groups.flat().map((r) => [r.length, r.text, r.count].join('\t')),
+    ...groups.flat().map((r) => [r.length, r.fullText?.() ?? r.text, r.count].join('\t')),
   ].join('\n')
 }

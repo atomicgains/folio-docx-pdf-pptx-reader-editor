@@ -412,3 +412,51 @@
     padding-top: 10px;
   }
 }
+
+/* Keep all four headers visible while scanning longer frequency lists. */
+.wordStats .phraseColumn h3 {
+  background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+}
+.wordStats .phraseRow span {
+  flex: 1;
+  min-width: 0;
+}
+.wordStats .statsRank {
+  font-size: 11px;
+  min-width: 2ch;
+  text-align: right;
+  color: var(--muted);
+}
+.wordStats .phraseRow strong {
+  white-space: nowrap;
+}
+.wordStats .phrasePreview [aria-live] {
+  max-height: 10em;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.wordStats .phrasePreview {
+  flex-shrink: 0;
+}
+.wordStats .phraseGrid {
+  min-height: 150px;
+}
+.wordStats .phraseRow {
+  min-height: 42px;
+  padding: 9px 12px;
+  gap: 8px;
+}
+.wordStats .phraseRow[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+}
+@media (max-width: 760px) {
+  .wordStats .phraseGrid {
+    min-height: 108px;
+  }
+  .wordStats .phraseRow {
+    min-height: 46px;
+  }
+  .wordStats .phrasePreview [aria-live] {
+    max-height: 6em;
+  }
+}

@@ -1,4 +1,4 @@
-# Atomic Gains Docs 3.9 feature comparison
+# Atomic Gains Docs 3.10 feature comparison
 
 This guide covers common workflows in the official product guides linked below. It covers common tools and differences that matter when switching apps. It is not a complete inventory of every edition, add-on, operating system or cloud service.
 
@@ -7,6 +7,7 @@ This guide covers common workflows in the official product guides linked below. 
 | Task | Atomic Gains Docs | Boundaries |
 | --- | --- | --- |
 | Edit, proofread and review | Existing formatting, tables, page setup, pictures, spelling, comments, revision review and word count. | Complex layout, fields and custom fonts need a visual check. |
+| [Word Stats](Guide.md#word-stats) | Count repeated words and phrases in a file or selection across all three editors. Inspect examples and copy a table of counts. | Up to 100 per length group, with four words and longer combined. Single uses are excluded. PDF text must be selectable and copying permitted. |
 | [Compare documents](https://support.google.com/docs/answer/18512262?hl=en) | **Document tools → Compare documents** with previous and next, word highlights, optional normalization, text report, a tracked DOCX copy and guarded replacements. | Checks main body text, including tables. Excludes formatting, images and blank paragraphs. Replacements require a unique matching paragraph. The separate review copy uses Word revisions and omits layout and styling. |
 | [Navigate sections](https://support.google.com/docs/answer/15499791?hl=en) | Searchable heading outline and table of contents commands. | No nested Google document tabs or tab-specific links in a Word file. |
 | [Manage references](https://support.google.com/docs/answer/10090962?hl=en) | Reusable JSON source lists, inline citations and bibliography for simple single-author sources. | Plain text. Check final styling, author names and source details. No automatic bibliographic lookup. |
