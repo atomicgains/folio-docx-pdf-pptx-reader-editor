@@ -1,8 +1,8 @@
-# Atomic Gains Docs 3.9 user guide
+# Atomic Gains Docs 3.10 user guide
 
 ## Get started
 
-**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.9-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
+**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.10-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
 
 **Mac.** In the Apple menu choose About This Mac. Choose the Apple silicon ZIP for an Apple chip such as M1 or later, or the Intel ZIP for an Intel processor. Transfer the ZIP intact to the Mac. Double-click the ZIP in Finder and drag Atomic Gains Docs.app to Applications. Open it from Applications. macOS 13 or newer is required.
 
@@ -157,9 +157,23 @@ Use English prose of at least 80 counted words, ideally 250 or more. The model c
 
 Whole-file checks read accepted Word text, slide text and speaker notes, or copy-permitted PDF text. For a slide selection, highlight the words inside a text box. Use **Tools → Recognize text** on image-only PDFs and open the searchable copy first. Images and separate chart data are outside the text analysis. No text goes to a detection service.
 
+## Word Stats
+
+If “a few minutes later” keeps turning up in your draft, **Word Stats** shows how many times you wrote it and where. It counts the words and phrases in your own writing, including common words like “the” and “and”. It works offline.
+
+1. Open **Tools → Word Stats** or choose **Word Stats** on the bottom bar in Word. In the PDF and slide editors, use the top toolbar. Swipe the bar sideways on a narrow screen.
+2. To check one passage, highlight it before opening the tool. Switch from **Selection** to **Document** to compare with the full file.
+3. Read the four lists side by side or tap a length on a phone. **1 word**, **2 words**, **3 words** and **4+ words** each show up to 100 entries, most frequent first. The last list combines all lengths from four words up. Only entries used at least twice appear. For equal counts, longer phrases come first, then alphabetical order.
+4. Select an entry to see it in context. The arrows move through its first 12 examples, even when the count is higher. In a whole Word document, **Go to text** selects that passage for editing. Reopen the tool to refresh the counts after editing.
+5. Use **Filter phrases** or **A to Z** to search or reorder the listed results. **Copy report** gives you a table of lengths, phrases and counts, including the full text of abbreviated rows.
+
+Capitalization and extra spaces do not affect the counts. Internal apostrophes and hyphens stay within a word. Other punctuation and separate text blocks end a phrase. Overlaps count, so “go go go” contains “go go” twice. Links beginning with http, https or www and email addresses are skipped. The word total can differ from **Word count**.
+
+Word uses accepted paragraph text. Slides include speaker notes, hidden slides and tables. PDFs need selectable text and permission to copy. For scans, recognize text first and reopen the searchable PDF. For very large files, check a selection at a time. A report can process up to 750,000 words, eight million text characters or 150,000 text blocks, whichever comes first.
+
 ## AI phrases
 
-In a Word document, click **AI phrases** beside **Spelling** at the bottom of the window, or choose **Tools → AI phrases**. In the slide editor and the regular PDF viewer, use **AI phrases** in the top toolbar. On a small screen, swipe the toolbar sideways if needed.
+In a Word document, click **AI phrases** beside **Word Stats** at the bottom of the window, or choose **Tools → AI phrases**. In the slide editor and the regular PDF viewer, use **AI phrases** in the top toolbar. On a small screen, swipe the toolbar sideways if needed.
 
 Atomic Gains Docs checks the current text against 627 English phrases on your device. It shows how often each appears, grouped into **1 word**, **2 words**, **3 words** and **4 words**. Five longer entries have their own section when found. On phones, tap a length to switch columns. Each column starts with the most frequent phrase. You can sort alphabetically or filter the results.
 

@@ -7,6 +7,7 @@ import React, { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   FolderOpen,
   LayoutGrid,
+  ChartColumn,
   ScanText,
   Activity,
   PenLine,
@@ -241,14 +242,15 @@ export default function PdfEditor({ file, toast }) {
   })
   const [phrases, setPhrases] = useState(false)
   const [check, setCheck] = useState(null)
-  async function checkPDF() {
+  async function checkPDF(mode) {
     try {
       const sel = instance.current.get('selection')
       if (!sel.canCopy()) throw Error('This PDF does not allow text copying.')
       const range = sel.getRange() || recentSelection.current
       recentSelection.current = null
       const text = range ? await sel.readTextInRange(range) : ''
-      setCheck({ text })
+      if (mode === 'stats') setPhrases({ text })
+      else setCheck({ text })
     } catch (e) {
       toast(e.message || 'Unable to read the PDF selection.')
     }
@@ -424,7 +426,12 @@ export default function PdfEditor({ file, toast }) {
     const unsubs = []
     const root = container.current
     const press = (e) => {
-      if (e.target.closest?.('[aria-label="Replace text"], [aria-label="AI Writing Checker"]')) capture()
+      if (
+        e.target.closest?.(
+          '[aria-label="Replace text"], [aria-label="AI Writing Checker"], [aria-label="Word Stats"]'
+        )
+      )
+        capture()
       else recentSelection.current = null
     }
     window.addEventListener('pointerdown', press, true)
@@ -644,6 +651,12 @@ export default function PdfEditor({ file, toast }) {
           disabled={!ready}
           click={() => instance.current.get('shell').open('thumbnails')}
         />
+        <Action
+          label="Word Stats"
+          icon={ChartColumn}
+          disabled={!ready}
+          click={() => checkPDF('stats')}
+        />
         <Action label="AI phrases" icon={ScanText} disabled={!ready} click={() => setPhrases(true)} />
         <Action label="AI Writing Checker" icon={Activity} disabled={!ready} click={checkPDF} />
         <Action label="Add text" icon={Type} disabled={!ready} click={() => command('tool:free-text')} />
@@ -710,6 +723,8 @@ export default function PdfEditor({ file, toast }) {
       )}
       {phrases && (
         <PhraseReport
+          stats={phrases !== true}
+          selection={phrases.text}
           source="PDF text layer"
           read={readPages}
           close={() => setPhrases(false)}

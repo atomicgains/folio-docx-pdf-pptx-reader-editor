@@ -131,6 +131,22 @@ async function run(m) {
     tools.querySelector('[aria-label="Close document tools"]').click()
     for (let n = 0; n < 40 && document.querySelector('dialog[open].agDialog'); n++) await wait(65)
     if (textOf(ed).trim() !== sample) throw Error('Opening document tools changed the draft')
+    document.querySelector('button[title="Word Stats"]').click()
+    for (let n = 0; n < 80 && !document.querySelector('.wordStats .phraseTotals'); n++) await wait(65)
+    const stats = [...document.querySelectorAll('.wordStats .phraseRow')]
+    if (
+      document.querySelectorAll('.wordStats .phraseColumn').length !== 4 ||
+      !stats.some(
+        (r) =>
+          r.querySelector('span').textContent === 'journey' &&
+          r.querySelector('strong').textContent === '2'
+      ) ||
+      stats.some((r) => Number(r.querySelector('strong').textContent) < 2)
+    )
+      throw Error('Word Stats frequency lists changed')
+    await shot('wordstats')
+    document.querySelector('[aria-label="Close Word Stats"]').click()
+    await wait(120)
     document.querySelector('button[title="Analyze common AI phrases"]').click()
     for (let n = 0; n < 60 && !document.querySelector('.phraseTotals'); n++) await wait(65)
     const rows = [...document.querySelectorAll('.phraseRow')]

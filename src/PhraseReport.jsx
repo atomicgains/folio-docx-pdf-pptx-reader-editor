@@ -1,22 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ScanText, X, Search, ChevronLeft, ChevronRight, Copy, Check, ArrowUpRight } from 'lucide-react'
+import {
+  ChartColumn,
+  ScanText,
+  X,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Check,
+  ArrowUpRight,
+} from 'lucide-react'
+import { countRepeats } from './wordStatsReport'
 import list from './phrases.json'
 import { analyze, compilePhrases, groupRows, copyTable } from './phrases.mjs'
 
 const index = compilePhrases(list)
-const labels = ['1 word', '2 words', '3 words', '4 words', '5+ words']
+const aiLabels = ['1 word', '2 words', '3 words', '4 words', '5+ words']
 const number = (n) => n.toLocaleString()
 
 // The open dialog is a snapshot. Closing cancels any pending page reads.
 // A rerender (e.g. an autosave) must not restart the analysis.
-export default function PhraseReport({ read, source, close, selection, hint }) {
+export default function PhraseReport({ read, source, close, selection, hint, stats = false }) {
+  const title = stats ? 'Word Stats' : 'AI phrases'
+  const labels = stats ? ['1 word', '2 words', '3 words', '4+ words'] : aiLabels
   const dialog = useRef(null)
   const reader = useRef(read)
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
   const [order, setOrder] = useState('uses')
-  const [scope, setScope] = useState('all')
+  const [scope, setScope] = useState(stats && selection?.trim() ? 'selection' : 'all')
   const [active, setActive] = useState(null)
   const [at, setAt] = useState(0)
   const [copy, setCopy] = useState('')
@@ -37,7 +50,9 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
           scope === 'selection'
             ? selection.split(/\r\n?|\n/).map((text) => ({ text, location: 'Selection' }))
             : reader.current(signal, setProgress)
-        const data = await analyze(index, blocks, signal)
+        const data = stats
+          ? await countRepeats(blocks, signal, setProgress)
+          : await analyze(index, blocks, signal)
         if (!signal.aborted) setResult(data)
       } catch (e) {
         if (!signal.aborted) setError(e.message || 'Unable to read this document.')
@@ -48,8 +63,11 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
       clearTimeout(timer)
       controller.abort()
     }
-  }, [scope, selection])
-  const groups = groupRows(result?.rows || [], query, order === 'name')
+  }, [scope, selection, stats])
+  const groups = React.useMemo(
+    () => groupRows(result?.rows || [], query, order === 'name', stats),
+    [result, query, order, stats]
+  )
   const showing = groups.flat().length
   const current =
     tab ??
@@ -65,6 +83,13 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
     if (box.current) box.current.scrollTop = 0
   }
   async function copyReport() {
+    if (
+      stats &&
+      groups.flat().reduce((n, r) => n + r.examples[0].to - r.examples[0].from, 0) > 4000000
+    ) {
+      setCopy('limit')
+      return
+    }
     try {
       await navigator.clipboard.writeText(copyTable(groups))
       setCopy('done')
@@ -84,15 +109,15 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
         <h3>
           {labels[i]}{' '}
           <span>
-            {number(uses)} {uses === 1 ? 'use' : 'uses'}
+            {stats ? number(rows.length) + ' listed' : number(uses) + (uses === 1 ? ' use' : ' uses')}
           </span>
         </h3>
         {rows.length === 0 ? (
           <div className="phraseNone">No matches</div>
         ) : (
           <ul>
-            {rows.map((row) => (
-              <li key={row.text}>
+            {rows.map((row, rank) => (
+              <li key={stats ? row.id : row.text}>
                 <button
                   className="phraseRow"
                   aria-pressed={active === row}
@@ -101,7 +126,15 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
                     setActive(active === row ? null : row)
                   }}
                 >
-                  <span>{row.text}</span>
+                  {stats && order === 'uses' && !query && (
+                    <small aria-hidden="true" className="statsRank">
+                      {rank + 1}
+                    </small>
+                  )}
+                  <span>
+                    {row.text}
+                    {row.clipped && <small> ({number(row.length)} words)</small>}
+                  </span>
                   <strong>{number(row.count)}</strong>
                   <i aria-hidden="true" style={{ width: (100 * row.count) / max + '%' }} />
                 </button>
@@ -114,28 +147,29 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
   }
   return (
     <dialog
-      className="phraseReport"
-      aria-label="AI phrases"
+      className={'phraseReport' + (stats ? ' wordStats' : '')}
+      aria-label={title}
       ref={dialog}
       onCancel={close}
       onKeyDown={(e) => e.stopPropagation()}
     >
       <header>
-        <span className="phraseIcon">
-          <ScanText size={23} />
-        </span>
+        <span className="phraseIcon">{stats ? <ChartColumn size={23} /> : <ScanText size={23} />}</span>
         <div>
-          <h2>AI phrases</h2>
+          <h2>{title}</h2>
           <small>
-            {scope === 'selection' ? 'Selected text' : source} · {number(index.size)} phrases · Offline
+            {scope === 'selection' ? 'Selected text' : source} ·{' '}
+            {stats ? 'Frequency report' : number(index.size) + ' phrases'} · Offline
           </small>
         </div>
-        <button className="tool" aria-label="Close AI phrases" onClick={close} autoFocus>
+        <button className="tool" aria-label={'Close ' + title} onClick={close} autoFocus>
           <X size={20} />
         </button>
       </header>
       <div className="phraseIntro">
-        These phrases also occur in human writing. Matches alone cannot establish who wrote the text.
+        {stats
+          ? 'Up to 100 per list, used at least twice. Select a word or phrase to see it in context.'
+          : 'These phrases also occur in human writing. Matches alone cannot establish who wrote the text.'}
       </div>
       <div className="phraseControls">
         {selection && (
@@ -144,6 +178,7 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
             value={scope}
             onChange={(e) => {
               reset()
+              setProgress('')
               setResult(null)
               setError('')
               setQuery('')
@@ -188,6 +223,11 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
           {copy === 'done' ? 'Copied' : 'Copy report'}
         </button>
       </div>
+      {copy === 'limit' && (
+        <small role="alert" className="phraseManual">
+          Filter this report to copy fewer than four million characters.
+        </small>
+      )}
       {copy === 'manual' && (
         <label className="phraseManual">
           Select and copy the table below
@@ -205,12 +245,27 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
       ) : (
         <>
           <div className="phraseTotals" role="status">
-            <strong>
-              {number(result.total)} {result.total === 1 ? 'match' : 'matches'}
-            </strong>
-            <span>
-              {number(result.rows.length)} distinct {result.rows.length === 1 ? 'phrase' : 'phrases'}
-            </span>
+            {stats ? (
+              <>
+                <strong>
+                  {number(result.words)} {result.words === 1 ? 'word' : 'words'}
+                </strong>
+                <span>{number(result.unique)} distinct</span>
+                <span>
+                  {number(result.rows.length)} repeated {result.rows.length === 1 ? 'entry' : 'entries'}{' '}
+                  listed
+                </span>
+              </>
+            ) : (
+              <>
+                <strong>
+                  {number(result.total)} {result.total === 1 ? 'match' : 'matches'}
+                </strong>
+                <span>
+                  {number(result.rows.length)} distinct {result.rows.length === 1 ? 'phrase' : 'phrases'}
+                </span>
+              </>
+            )}
             {query && <span>{showing} shown</span>}
           </div>
           {!showing ? (
@@ -219,7 +274,9 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
                 ? 'No matching phrases for this filter.'
                 : !result.hasText
                   ? hint || 'There is no text to check yet.'
-                  : 'No phrases from this list found.'}
+                  : stats
+                    ? 'No words or phrases were used more than once.'
+                    : 'No phrases from this list found.'}
             </div>
           ) : (
             <>
@@ -284,7 +341,11 @@ export default function PhraseReport({ read, source, close, selection, hint }) {
                   </div>
                 </aside>
               )}
-              <footer>Choose a phrase for context. Overlapping phrases count separately.</footer>
+              <footer>
+                {stats
+                  ? 'Capitalization is ignored. Punctuation ends a phrase. Overlapping phrases count separately.'
+                  : 'Choose a phrase for context. Overlapping phrases count separately.'}
+              </footer>
             </>
           )}
         </>

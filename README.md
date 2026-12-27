@@ -1,12 +1,19 @@
 # Atomic Gains Docs · DOCX, PDF & PPTX Reader and Editor
 
-Atomic Gains Docs (formerly Folio) is a free, open-source DOCX editor, PDF editor and PPTX editor for Windows, Mac, iPhone and Android. Read and edit Word documents, sign PDFs and present PowerPoint slides offline. Use the AI Writing Checker and count repeated phrases on your device. No account is required.
+Atomic Gains Docs (formerly Folio) is a free, open-source DOCX editor, PDF editor and PPTX editor for Windows, Mac, iPhone and Android. Read and edit Word documents, sign PDFs and present PowerPoint slides offline. Check a draft with the AI Writing Checker and find repeated phrases with Word Stats on your device. No account is required.
 
 **[Website](https://atomicgains.ai/open/docs/) · [Try in your browser](https://atomicgains.github.io/folio-docx-pdf-pptx-reader-editor/) · [Download for Windows or Mac](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor/releases) · [Read the guide](docs/Guide.md) · [Make Atomic Gains Docs your default editor](docs/Guide.md#set-as-default-editor)**
 
 This is a public beta. Keep a copy of important files. Windows may show an unknown publisher warning. Mac builds have no Apple notarization.
 
-## New in 3.9
+## New in 3.10
+
+**Word Stats** helps you spot phrases you lean on. Open a document, PDF or presentation and choose **Word Stats**. Highlight a passage first to check just that section.
+
+- See the 100 most frequent entries in each of four lists for **1 word**, **2 words**, **3 words** and **4+ words**. Each list omits anything used only once.
+- Select a phrase to read examples in context. Filter the lists, sort them alphabetically or copy the counts into a spreadsheet. Everything runs offline.
+
+## More editing tools
 
 - **Word** lets you download a text-only DOCX with tracked insertions and deletions. Choose a reviewer name and accept or reject changes in a separate copy. Save and reimport citation lists.
 - **Slides** adds a rehearsal report with time and visits per slide, six pen colors and annotated PNG snapshots. When Picture in Picture is available, Audience view shows slides, pointer and ink in a floating window without your notes.
@@ -41,6 +48,12 @@ Edit PowerPoint slides, pictures, shapes, tables and speaker notes. Insert chart
 
 ![Choosing a full-page picture in Atomic Gains Docs](docs/picture-layout.png)
 
+## Word Stats
+
+How often have you written “a few minutes later”? Choose **Word Stats** on the bottom bar in Word or the top toolbar in PDFs and slides. Click a phrase to see where you used it. [How the counts work](docs/Guide.md#word-stats)
+
+![The Word Stats report for a travel article, with four columns of repeated phrases and examples in context](docs/word-stats.png)
+
 ## AI Writing Checker
 
 Choose **AI Writing Checker** on the home screen to paste text or open a `.txt` or `.md` file. In a DOCX, PDF or PPTX file, highlight a passage first or check the entire document. The checker runs offline.
@@ -71,9 +84,9 @@ Open [Releases](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor
 
 | Platform | File | Getting started |
 | --- | --- | --- |
-| Windows x64 | `Atomic-Gains-Docs-3.9-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
-| Mac with Apple silicon | `Atomic-Gains-Docs-3.9-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
-| Mac with Intel | `Atomic-Gains-Docs-3.9-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Windows x64 | `Atomic-Gains-Docs-3.10-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
+| Mac with Apple silicon | `Atomic-Gains-Docs-3.10-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Mac with Intel | `Atomic-Gains-Docs-3.10-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
 
 Windows uses .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime. The Mac build includes Electron and targets macOS 13 or newer. Check **Apple menu → About This Mac** for the processor. The Mac builds use ad hoc signatures without a Developer ID or Apple notarization. The Windows executable has no publisher certificate. Read [the installation guide](docs/Guide.md) before using a downloaded build.
 

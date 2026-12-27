@@ -7,6 +7,7 @@ import {
   FolderOpen,
   Focus,
   SpellCheck,
+  ChartColumn,
   ScanText,
   Activity,
   Keyboard,
@@ -133,6 +134,7 @@ function Footer({
   toggleSpell,
   showCount,
   showPhrases,
+  showStats,
   showCheck,
   pictureTool,
   showTools,
@@ -239,6 +241,15 @@ function Footer({
       </button>
       <button
         className="phraseStat"
+        title="Word Stats"
+        disabled={!ed}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={showStats}
+      >
+        <ChartColumn size={16} /> Word Stats
+      </button>
+      <button
+        className="phraseStat"
         title="Analyze common AI phrases"
         disabled={!ed}
         onMouseDown={(e) => e.preventDefault()}
@@ -294,7 +305,10 @@ export default function Editor({ file, toast }) {
   function showCheck() {
     openReview(true)
   }
-  function openReview(check) {
+  function showStats() {
+    openReview(false, true)
+  }
+  function openReview(check, stats = false) {
     if (!ed) return
     const selected =
       ed.getSelectionRange() && !ed.snapshot().selectionCollapsed
@@ -302,7 +316,7 @@ export default function Editor({ file, toast }) {
         : ''
     setFind(null)
     setSpell(false)
-    setPhraseScope({ selected, check })
+    setPhraseScope({ selected, check, stats })
   }
   function* readDocument() {
     // Field results and accepted text match Word count and spelling. A
@@ -596,6 +610,7 @@ export default function Editor({ file, toast }) {
           {name}
         </M.Row>
       ))}
+      <M.Row onSelect={showStats}>Word Stats</M.Row>
       <M.Row onSelect={showPhrases}>AI phrases</M.Row>
       <M.Row onSelect={showCheck}>AI Writing Checker</M.Row>
       <M.Separator />
@@ -689,6 +704,7 @@ export default function Editor({ file, toast }) {
       <Footer
         showTools={() => setExtra('Outline')}
         pictureTool={(__MOBILE__ || focus) && pictures.button}
+        showStats={showStats}
         showPhrases={showPhrases}
         showCheck={showCheck}
         showCount={showCount}
@@ -703,6 +719,7 @@ export default function Editor({ file, toast }) {
       />
       {phraseScope && ed && (
         <ReviewDialog
+          stats={phraseScope.stats}
           source="Document"
           selection={phraseScope.selected}
           read={readDocument}

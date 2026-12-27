@@ -19,6 +19,7 @@ def fixture(ext):
         doc.add_paragraph("It is worth noting that we can do this together.")
         doc.add_paragraph("Our flagship. Our flagship. A beacon. A deep dive. In the world of maps.")
         doc.add_paragraph("Remember that the power of language goes beyond expectations.")
+        doc.add_paragraph("Please send the final copy today. Please send the final copy today.")
         doc.save(stream)
     elif ext == 'pptx':
         with ZipFile("build/assets/pitch.pptx") as src, ZipFile(stream,"w") as out:
@@ -50,6 +51,34 @@ def exercise(page, path, ext):
         page.get_by_text("Unsaved changes",exact=True).first.wait_for()
     if ext == 'docx':
         page.locator('.docx-page').first.wait_for()
+    press("Word Stats")
+    stats=page.get_by_role('dialog',name='Word Stats',exact=True)
+    stats.locator('.phraseTotals,[role=alert]').wait_for()
+    assert not stats.get_by_role("alert").count(),stats.inner_text()
+    assert stats.locator('.phraseColumn').count()==4
+    assert stats.evaluate("d=>d.scrollWidth<=d.clientWidth")
+    for column in stats.locator('.phraseColumn').all():
+        values=[int(s) for s in column.locator('strong').all_text_contents()]
+        assert len(values)<=100 and values==sorted(values,reverse=True) and all(v>=2 for v in values)
+    journey=stats.get_by_text('journey',exact=True)
+    journey.click()
+    press('Next example')
+    stats.locator('.phrasePreview mark').filter(has_text='journey').wait_for()
+    if ext=='pdf':assert 'Page 2' in stats.locator('.phrasePreview').inner_text()
+    press('Close preview')
+    if ext=='docx':
+        if stats.locator('.phraseTabs').is_visible():press('4+ words')
+        assert stats.get_by_text('please send the final copy today',exact=True).is_visible()
+        assert stats.get_by_text('take a deep dive',exact=True).is_visible()
+        stats.get_by_text('take a deep dive',exact=True).click()
+        assert 'Take a deep dive' in stats.locator('mark').inner_text()
+        press('Close preview')
+        stats.get_by_label('Filter phrases').fill('JOURNEY')
+        assert stats.locator('.phraseRow').count()==1
+        stats.get_by_label('Filter phrases').fill('')
+    page.screenshot(path=path/("word-stats-"+ext+".png"))
+    press('Close Word Stats')
+    print('PASS offline Word Stats',ext,flush=True)
     press("AI phrases")
     report = page.get_by_role('dialog', name='AI phrases')
     report.locator('.phraseTotals,[role=alert]').wait_for()
@@ -89,6 +118,13 @@ def exercise(page, path, ext):
         report.get_by_text("1 match",exact=True).wait_for()
         assert count("journey")==1
     press("Close AI phrases")
+    if ext=='docx':
+        press('Word Stats')
+        stats.get_by_text('No words or phrases were used more than once.',exact=True).wait_for()
+        assert stats.get_by_label('Analyze',exact=True).input_value()=='selection'
+        stats.get_by_label('Analyze',exact=True).select_option('all')
+        stats.get_by_text('journey',exact=True).wait_for()
+        press('Close Word Stats')
     # The document reader, classifier and secondary analysis must all work
     # with the origin disabled and after the existing phrase report closes.
     press("AI Writing Checker")

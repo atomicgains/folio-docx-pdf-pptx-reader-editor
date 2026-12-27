@@ -26,6 +26,7 @@ import {
   Plus,
   Copy,
   Search,
+  ChartColumn,
   ScanText,
   Activity,
   CircleHelp,
@@ -486,9 +487,11 @@ export default function Slides({ file, toast }) {
   )
   const [phrases, setPhrases] = useState(false)
   const [check, setCheck] = useState(null)
-  function checkSlides() {
+  function checkSlides(mode) {
     try {
-      setCheck({ text: selectedSlideText(editor.current) })
+      const text = selectedSlideText(editor.current)
+      if (mode === 'stats') setPhrases({ text })
+      else setCheck({ text })
     } catch (e) {
       toast(e.message || 'Unable to read the highlighted text.')
     }
@@ -721,6 +724,12 @@ export default function Slides({ file, toast }) {
           onClick={() => action('duplicateSlide')}
           disabled={!position}
         />
+        <Button
+          label="Word Stats"
+          icon={ChartColumn}
+          disabled={!position}
+          onClick={() => checkSlides('stats')}
+        />
         <Button label="AI Writing Checker" icon={Activity} disabled={!position} onClick={checkSlides} />
         <Button
           label="AI phrases"
@@ -815,6 +824,8 @@ export default function Slides({ file, toast }) {
       )}
       {phrases && (
         <PhraseReport
+          stats={phrases !== true}
+          selection={phrases.text}
           source="Slides and notes"
           read={() => slidePassages(editor.current)}
           close={() => setPhrases(false)}
