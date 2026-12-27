@@ -123,7 +123,15 @@ async function run(m) {
       'A journey. Journey. Take a deep dive. The power of a deep dive. In the world of maps.'
     if (!ed.exec({ type: 'insertText', text: sample }).ok) throw Error('Test text was refused')
     await wait(160)
-    document.querySelector('.phraseStat').click()
+    // Styling is shared by several status buttons. Target the action itself.
+    document.querySelector('button[title="Document tools"]').click()
+    for (let n = 0; n < 40 && !document.querySelector('dialog[open].agDialog'); n++) await wait(65)
+    const tools = document.querySelector('dialog[open][aria-label="Document tools"]')
+    if (!tools?.textContent.includes('Compare documents')) throw Error('Document tools unavailable')
+    tools.querySelector('[aria-label="Close document tools"]').click()
+    for (let n = 0; n < 40 && document.querySelector('dialog[open].agDialog'); n++) await wait(65)
+    if (textOf(ed).trim() !== sample) throw Error('Opening document tools changed the draft')
+    document.querySelector('button[title="Analyze common AI phrases"]').click()
     for (let n = 0; n < 60 && !document.querySelector('.phraseTotals'); n++) await wait(65)
     const rows = [...document.querySelectorAll('.phraseRow')]
     const count = (phrase) =>
