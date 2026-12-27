@@ -1,5 +1,12 @@
 # Changes
 
+## 3.8.0-beta.1
+
+- Compare Word drafts, find headings, add table templates and citations, change case, insert Markdown, and export text to EPUB or Markdown.
+- Rehearse with a timer, notes, pointer and drawing tools. Add object animations, resize a deck and export slides, handouts, notes or a silent recording where supported.
+- Add page labels, Bates numbers and watermarks. Compare PDFs, check basic accessibility indicators, compress scans, and export text, images or Office copies.
+- Keep document processing local. No account, hosted storage, server-side signing service or new runtime dependency.
+
 ## 3.7.0-beta.1
 
 - Renamed Folio to Atomic Gains Docs while preserving app identities, profile storage, registered handlers and public links.

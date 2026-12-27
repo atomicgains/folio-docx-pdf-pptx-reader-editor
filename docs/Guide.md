@@ -1,8 +1,8 @@
-# Atomic Gains Docs 3.7 user guide
+# Atomic Gains Docs 3.8 user guide
 
 ## Get started
 
-**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.7-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
+**Windows.** Run the Atomic Gains Docs executable from a permanent folder. The GitHub download is named `Atomic-Gains-Docs-3.8-Windows-x64.exe`. Windows x64 needs the Edge WebView2 Runtime and .NET Framework 4.8. A local build may show an unknown-publisher warning. Check its origin and checksum first. If Atomic Gains Docs is already installed, launch it from Start. Close earlier versions after saving your work.
 
 **Mac.** In the Apple menu choose About This Mac. Choose the Apple silicon ZIP for an Apple chip such as M1 or later, or the Intel ZIP for an Intel processor. Transfer the ZIP intact to the Mac. Double-click the ZIP in Finder and drag Atomic Gains Docs.app to Applications. Open it from Applications. macOS 13 or newer is required.
 
@@ -45,6 +45,17 @@ Choose Open file or press Ctrl+O on Windows or ⌘O on Mac. Select one or more l
 | Close this window | Ctrl+W | ⌘W |
 | Get help | F1 | F1 or Fn+F1 |
 
+## Document tools
+
+In Word open **Tools** or **Document tools** at the bottom. Swipe the bottom row sideways on a phone. Choose **Outline** to jump to a heading or insert a table of contents.
+
+- **Compare documents** checks the body text against another DOCX, Markdown or plain text file, up to 24 MB. Review additions and deletions with Previous and Next change. Save a text report. With both comparison options off, you can apply one unambiguous, single-paragraph replacement at a time. The open file changes only when you choose Apply. Check formatting and use Undo if necessary.
+- **Building blocks** inserts an editable meeting agenda, project brief, email, checklist, decision record or research notes. Insert a table with column headings for a project, review, decision or meeting.
+- **Citations** prepares basic plain-text references in APA, MLA or Chicago style. Enter author, title, year, publisher and URL. Add sources as you go. Insert a bibliography before closing the document. The source list stays in memory during the session. Verify punctuation, names and italics.
+- **Change text** operates on a selection. Try title, sentence, upper or lower case, sorting, removing duplicate lines or cleaning up spacing. Preview it first. Replacing as plain text can remove mixed formatting.
+- **Symbols and dates** inserts a character or calendar date. **Read aloud** uses an installed voice when the browser can verify it runs on the device.
+- **Publish and import** inserts simple Markdown headings, bold, italic, strikethrough and bullets. Export a text-based EPUB or Markdown file with headings. Review notes, headers and footers before sharing. These exports omit pictures, page layout and rich formatting.
+
 ## PowerPoint presentations
 
 Choose **Blank slides** or **Project update** on Home, or open an existing PPTX file.
@@ -55,6 +66,14 @@ Choose **Blank slides** or **Project update** on Home, or open an existing PPTX 
 4. Open the sliders icon beside Find for **Slide tools**. Insert a chart, set an effect and timing on the current slide or all slides, or skip a slide in presentation mode.
 5. Click **Present** to begin at the current slide, or use the Slide Show menu to start at the beginning. Use the arrows to advance and Escape to finish.
 6. Save an editable .pptx with Save As. The image button exports one slide to PNG. The PDF button exports all slides as images without notes or animations. Hidden slides are included. Check the exported file before sharing.
+
+Choose **Presenter tools** for a timed rehearsal or a custom range such as 1, 3-5. Hidden slides are excluded by default. Use arrows to navigate, N to see speaker notes and the next slide, P for the pen, E to erase, L for a laser, and B or W to blank the screen. Notes are visible on the same display. Ink clears on slide changes. Auto-advance can loop. Use regular Present for animations.
+
+On devices with supported video recording, **Record slides** captures just the slide pictures, pointer and temporary ink. Choose **Stop recording** and **Save video** before leaving. The video is silent and excludes the camera, microphone and notes. Files use WebM or MP4 depending on the device. Record in short parts, up to about 24 MB on phones or 96 MB on desktop.
+
+Select US Letter or A4 for PDF handouts. Choose slides per page, optional notes or ruled writing space, and orientation. Notes are included only when requested. Check the page range before sharing. Use **Export PNG slides** for a ZIP or **Export speaker notes** for text.
+
+**Slide tools** also has object animations, deck sizes including portrait and square, and numbers, dates and footer controls for layouts with matching placeholders.
 
 Atomic Gains Docs supports common PowerPoint features. Layout masters, diagrams, media, unusual fonts, effects, transitions and embedded charts can behave differently. Very long decks may need to be split for image-based printing. Keep the original when working with complex files.
 
@@ -67,6 +86,12 @@ Saved marks stay on this machine, encrypted through Windows Data Protection or t
 Click a field to fill an interactive form. Use Add text for a scanned or flat form. Select one word or a single line and choose Replace text to remove the old content in that rectangle and fit a replacement. This clears PDF undo history and can affect nearby artwork. Simple backgrounds and standard Latin text work best. Paragraphs do not reflow.
 
 Choose **Tools** or press Ctrl+K on Windows or ⌘K on Mac. Combine PDFs, split at page boundaries, extract ranges, export a PNG or edit properties.
+
+Under **Tools**, choose **Headers and footers**, **Bates numbering** or **Watermark**. Select pages, position, color and size. A separate PDF keeps all pages and marks only those you selected. Apply any redactions before exporting. Check forms, signatures, fields and protection in the exported copy.
+
+**Compare PDFs** checks text and downscaled previews by page number. Page insertions can change every later comparison. **Accessibility check** flags missing titles, language, document structure and pages with no text. Review reading order, descriptions and contrast yourself.
+
+Export PDF text to DOCX as editable paragraphs, XLSX as indexed text lines, or plain text. Run OCR first on scans. **Export to PowerPoint** places each page as a single picture. **Export page images** saves a ZIP of PNGs or JPEGs. **Compress PDF** turns selected pages into JPEG images. It can reduce scans but removes interactive fields, text search, links and bookmarks. A small text PDF may get bigger.
 
 **Advanced PDF** opens the current PDF, including edits, in a separate local PdfCraft workspace. Use it for layered files, attachments, document inspection, bookmarks, protection, detailed OCR review, multiple tabs and other advanced tools. On smaller screens use landscape and scroll the workspace. Use **File → Save** inside the workspace and then **Download PDF** in the Atomic Gains Docs bar. Confirm the copy has been saved before choosing **Back to Atomic Gains Docs**. Your regular Atomic Gains Docs document stays open separately. Advanced edits are not included in its recovery draft.
 

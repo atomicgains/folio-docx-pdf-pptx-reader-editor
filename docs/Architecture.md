@@ -89,3 +89,12 @@ The PDF build redirects the component's default stamp store to Atomic Gains Docs
 The Word editor intercepts only the standard picture picker and keeps the engine’s byte validation. The native document model stores wrap, crop and page-relative offsets. Page layout calculations live in `src/pictures.mjs`. For insertion, `tools/picture-plugin.cjs` extends the pinned DOCX core at bundle time. The engine does not group image formatting with insertion through its public API. The adapter applies standard drawing operations to the one newly minted drawing in the original transaction. No generated module on disk is modified. Verify these two integration points and run the browser tests when upgrading the engine.
 
 The previous name Folio is retained in file associations, application identities, browser origins, profile locations, protected signature storage, build internals and URLs. Renaming those identifiers independently would strand existing user data.
+
+## Local review and exports
+
+- WordTools holds the selection while the dialog is open. compareFiles reads only the main Word part after the mobile ZIP validator checks both package directories. revision uses a bounded comparison table and falls back to matching unique lines or a single change block. Replacement requires the editor to confirm the original text. Citations live only in this editor session.
+- Publishing escapes text before building Markdown paste markup or XML. EPUB and spreadsheet archives contain only generated parts. Spreadsheet cells are inline text, including input starting with formula characters.
+- Presenter exports one or two slide previews at a time. SlideRecording captures an isolated canvas, never a window or microphone. handouts bounds page count and bytes. Read-aloud filters out remote voices. Cleanup stops active speech, media tracks and timers.
+- PdfExtras checks restrictions in the active viewer. pdfJobs reads text, renders pages and uses the isolated scanner viewer for a second PDF. pdfOutput positions marks in the rotated crop box and builds new Office files from text or rendered images. These are separate exports. They never mark the editor clean or save over its current path. Update both native download allowlists if changing file extensions.
+
+Run npm test and the offline checks in test/office_ui.py after building the mobile site and creating the PDF fixtures. Invoke the script with word, slides or pdf and an optional chromium or webkit argument. Test inputs are synthetic and output stays under build/suite.

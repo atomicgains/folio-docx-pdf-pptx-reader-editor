@@ -6,6 +6,10 @@ Atomic Gains Docs (formerly Folio) is a free, open-source DOCX editor, PDF edito
 
 This is a public beta. Keep a copy of important files. Windows may show an unknown publisher warning. Mac builds have no Apple notarization.
 
+## New in 3.8
+
+Compare two drafts and apply individual edits. Create slide handouts or a silent presentation video. Compare PDFs, add watermarks or page numbers and export to Word, Excel or PowerPoint. [See exactly what each tool handles](docs/Feature-guide.md).
+
 ## DOCX reader and editor
 
 Write and format a Word document, add pictures and tables, find and replace text, then export a PDF. Check spelling as you type and see word counts for the whole document or a selection.
@@ -62,9 +66,9 @@ Open [Releases](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor
 
 | Platform | File | Getting started |
 | --- | --- | --- |
-| Windows x64 | `Atomic-Gains-Docs-3.7-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
-| Mac with Apple silicon | `Atomic-Gains-Docs-3.7-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
-| Mac with Intel | `Atomic-Gains-Docs-3.7-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Windows x64 | `Atomic-Gains-Docs-3.8-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
+| Mac with Apple silicon | `Atomic-Gains-Docs-3.8-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Mac with Intel | `Atomic-Gains-Docs-3.8-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
 
 Windows uses .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime. The Mac build includes Electron and targets macOS 13 or newer. Check **Apple menu → About This Mac** for the processor. The Mac builds use ad hoc signatures without a Developer ID or Apple notarization. The Windows executable has no publisher certificate. Read [the installation guide](docs/Guide.md) before using a downloaded build.
 
