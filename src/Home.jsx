@@ -274,7 +274,7 @@ function Settings({ registered }) {
       <Shortcuts />
       <h2>About Atomic Gains Docs</h2>
       <p>
-        Atomic Gains Docs 3.7 for {mac ? 'macOS' : 'Windows x64'}. Word and PowerPoint editing use
+        Atomic Gains Docs 3.8 for {mac ? 'macOS' : 'Windows x64'}. Word and PowerPoint editing use
         EigenPal editors. PDF editing uses EmbedPDF. Saved signature libraries use{' '}
         {mac ? 'macOS Keychain protection' : 'Windows Data Protection'}. Complex layouts and unavailable
         fonts can look different in other editors. Save a copy when layout is critical.

@@ -21,8 +21,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:AssemblyProduct("Atomic Gains Docs")]
 [assembly:AssemblyDescription("Atomic Gains Docs • Offline DOCX, PPTX and PDF editor")]
 [assembly:AssemblyCompany("Atomic Gains")]
-[assembly:AssemblyVersion("3.7.0.0")]
-[assembly:AssemblyFileVersion("3.7.0.0")]
+[assembly:AssemblyVersion("3.8.0.0")]
+[assembly:AssemblyFileVersion("3.8.0.0")]
 
 namespace Folio
 {
@@ -410,10 +410,12 @@ class Desktop : Form
             };
             web.DownloadStarting += (s, a) =>
             {
-                // In-memory PDF exports need a native save prompt, including split archives and OCR.
+                // Only allow this document type's local exports through the save prompt.
                 var ext = Path.GetExtension(a.ResultFilePath).ToLowerInvariant();
-                if (!isPdf || !a.DownloadOperation.Uri.StartsWith("blob:" + Origin) ||
-                    !new[] { ".pdf", ".png", ".jpg", ".jpeg", ".zip", ".txt" }.Contains(ext))
+                bool allowed = isPdf ? new[] { ".pdf", ".png", ".jpg", ".jpeg", ".zip", ".txt", ".docx", ".pptx", ".xlsx" }.Contains(ext) :
+                    isPptx ? new[] { ".pdf", ".zip", ".txt", ".webm", ".mp4" }.Contains(ext) :
+                    draftFile != null && new[] { ".epub", ".md" }.Contains(ext);
+                if (!allowed || !a.DownloadOperation.Uri.StartsWith("blob:" + Origin, StringComparison.Ordinal))
                 {
                     a.Cancel = true;
                     return;

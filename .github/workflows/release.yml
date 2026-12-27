@@ -33,10 +33,10 @@ jobs:
           set -euo pipefail
           mkdir release
           gh run download "$RUN" -n Folio-windows-latest -n Folio-macos-15-intel -n Folio-macos-26 -n Folio-mobile --dir packages
-          cp "packages/Folio-windows-latest/Atomic Gains Docs 3.7.exe" release/Atomic-Gains-Docs-3.7-Windows-x64.exe
-          cp "packages/Folio-macos-26/Atomic Gains Docs 3.7 - Mac Apple silicon.zip" release/Atomic-Gains-Docs-3.7-macOS-Apple-Silicon.zip
-          cp "packages/Folio-macos-15-intel/Atomic Gains Docs 3.7 - Mac Intel.zip" release/Atomic-Gains-Docs-3.7-macOS-Intel.zip
-          cp "packages/Folio-mobile/Atomic-Gains-Docs-3.7-Mobile.zip" release/
+          cp "packages/Folio-windows-latest/Atomic Gains Docs 3.8.exe" release/Atomic-Gains-Docs-3.8-Windows-x64.exe
+          cp "packages/Folio-macos-26/Atomic Gains Docs 3.8 - Mac Apple silicon.zip" release/Atomic-Gains-Docs-3.8-macOS-Apple-Silicon.zip
+          cp "packages/Folio-macos-15-intel/Atomic Gains Docs 3.8 - Mac Intel.zip" release/Atomic-Gains-Docs-3.8-macOS-Intel.zip
+          cp "packages/Folio-mobile/Atomic-Gains-Docs-3.8-Mobile.zip" release/
           cd release
           for file in *.zip; do unzip -tq "$file"; done
           sha256sum *.exe *.zip > SHA256SUMS.txt
@@ -47,6 +47,6 @@ jobs:
           gh api "repos/$GH_REPO/commits/main" --jq .sha | grep -Fx "$GITHUB_SHA"
           gh api "repos/$GH_REPO/contents/docs/Beta.md?ref=$GITHUB_SHA" --jq .content | base64 -d > notes.md
           test -s notes.md
-          gh release create v3.7.0-beta.1 --target "$GITHUB_SHA" --prerelease \
-            --title "Atomic Gains Docs 3.7 · DOCX, PDF & PPTX Reader and Editor for Windows, Mac and mobile" \
+          gh release create v3.8.0-beta.1 --target "$GITHUB_SHA" --prerelease \
+            --title "Atomic Gains Docs 3.8 · DOCX, PDF & PPTX Reader and Editor for Windows, Mac and mobile" \
             --notes-file notes.md release/*

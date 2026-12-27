@@ -5,7 +5,7 @@ import { pageList } from './pageRanges.mjs'
 
 // Each extra input gets a short-lived isolated viewer. Never switch the main
 // editor's active document, mutate its page history or reuse its PDF password.
-async function withInput(file, action, signal) {
+export async function withInput(file, action, signal) {
   const target = document.createElement('div')
   target.style.cssText =
     'position:fixed;left:-1200px;top:0;width:600px;height:650px;visibility:hidden;pointer-events:none'

@@ -28,6 +28,7 @@ import {
   LoaderCircle,
 } from 'lucide-react'
 import { send, listen, toBase64, preparePrint, textOf, words } from './bridge'
+import WordTools from './WordTools'
 import Find from './Find'
 import { usePictures } from './Pictures'
 import PhraseReport from './PhraseReport'
@@ -134,6 +135,7 @@ function Footer({
   showPhrases,
   showCheck,
   pictureTool,
+  showTools,
 }) {
   const issues = useProofing(ed, rev)
   const [count, setCount] = useState(0),
@@ -228,6 +230,15 @@ function Footer({
       </button>
       <button
         className="phraseStat"
+        title="Document tools"
+        disabled={!ed}
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={showTools}
+      >
+        <FilePenLine size={16} /> Document tools
+      </button>
+      <button
+        className="phraseStat"
         title="Analyze common AI phrases"
         disabled={!ed}
         onMouseDown={(e) => e.preventDefault()}
@@ -316,6 +327,8 @@ export default function Editor({ file, toast }) {
     [ed, setEd] = useState(null),
     [rev, setRev] = useState(0)
   const pictures = usePictures(ed, toast)
+  const [extra, setExtra] = useState(''),
+    [sources, setSources] = useState([])
   const [dark, setDark] = useState(() => localStorage.getItem('dark') === 'true')
   const [find, setFind] = useState(null)
   const [focus, setFocus] = useState(false),
@@ -488,7 +501,7 @@ export default function Editor({ file, toast }) {
     if (__MOBILE__ && ed) send('engineReady')
   }, [ed])
   const keyHandler = useEffectEvent((e) => {
-    if (countOpen || phraseScope || pictures.dialog) return
+    if (extra || countOpen || phraseScope || pictures.dialog) return
     const k = e.key.toLowerCase()
     const actions = {
       f: () => showFind(false),
@@ -569,6 +582,20 @@ export default function Editor({ file, toast }) {
         Check spelling
       </M.Row>
       <M.Row onSelect={showCount}>Word count</M.Row>
+      {[
+        'Outline',
+        'Compare documents',
+        'Building blocks',
+        'Citations',
+        'Change text',
+        'Symbols and dates',
+        'Read aloud',
+        'Publish and import',
+      ].map((name) => (
+        <M.Row key={name} onSelect={() => setExtra(name)}>
+          {name}
+        </M.Row>
+      ))}
       <M.Row onSelect={showPhrases}>AI phrases</M.Row>
       <M.Row onSelect={showCheck}>AI Writing Checker</M.Row>
       <M.Separator />
@@ -633,7 +660,7 @@ export default function Editor({ file, toast }) {
             document={file.data}
             fonts={fonts}
             mode="edit"
-            locale="en-NZ"
+            locale="en-US"
             colorMode={dark ? 'dark' : 'light'}
             rulers={!focus && !__MOBILE__}
             title={info.name}
@@ -650,7 +677,17 @@ export default function Editor({ file, toast }) {
         {spell && <Spelling ed={ed} rev={rev} close={() => setSpell(false)} toast={toast} />}
       </div>
       {pictures.dialog}
+      {extra && ed && (
+        <WordTools
+          ed={ed}
+          initial={extra}
+          close={() => setExtra('')}
+          list={sources}
+          setList={setSources}
+        />
+      )}
       <Footer
+        showTools={() => setExtra('Outline')}
         pictureTool={(__MOBILE__ || focus) && pictures.button}
         showPhrases={showPhrases}
         showCheck={showCheck}

@@ -138,7 +138,7 @@ function finishApplication(bundle) {
   console.log('Home JS before opening a file:', cost, 'bytes')
   if (!qa && cost > 600000) throw Error('Home exceeds its startup budget. Inspect new imports.')
   let notices =
-    'Atomic Gains Docs 3.7 · Third-party notices\n\nAtomic Gains Docs combines the following components in a local build. JavaScript and styles are bundled and minified.\n'
+    'Atomic Gains Docs 3.8 · Third-party notices\n\nAtomic Gains Docs combines the following components in a local build. JavaScript and styles are bundled and minified.\n'
   notices += '\n' + fs.readFileSync('LICENSE', 'utf8') + '\n'
   notices +=
     '\n\n======== Pattern Check 3.3 / unchanged learned parameters ========\n' +
@@ -215,7 +215,7 @@ function finishApplication(bundle) {
       })
     fs.writeFileSync(
       dest + '/package.json',
-      JSON.stringify({ name: 'folio', productName: 'Folio', main: 'main.cjs', version: '3.7.0' })
+      JSON.stringify({ name: 'folio', productName: 'Folio', main: 'main.cjs', version: '3.8.0' })
     )
     fs.mkdirSync(dest + '/assets', { recursive: true })
     for (const f of fs.readdirSync(dest + '/assets'))

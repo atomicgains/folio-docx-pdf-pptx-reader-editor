@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useEffectEvent, useRef, useState } from 
 import { PptxEditor, useEditorCommand, useSlideshow } from '@pptx-editor.dev/react'
 import PhraseReport from './PhraseReport'
 import PatternCheck from './PatternCheck'
+import Presenter from './Presenter'
 import {
   nodeById,
   xmlPartOf,
@@ -128,6 +129,16 @@ function SlideTools({ editor, close, toast }) {
     [delay, setDelay] = useState(''),
     [chart, setChart] = useState('columnClustered')
   const hidden = snap.slides[index]?.hidden
+  const [size, resize] = useState('13.333333,7.5'),
+    [fx, animate] = useState('fade'),
+    [trigger, when] = useState('onClick')
+  const [foot, setFoot] = useState(''),
+    [skipTitle, skip] = useState(true),
+    [allLabels, spread] = useState(true)
+  const targets = {
+    hideOnTitleSlides: skipTitle,
+    indices: allLabels ? snap.slides.map((_, i) => i) : [index],
+  }
   function run(command) {
     const outcome = editor.exec(command)
     if (!outcome.ok) {
@@ -230,6 +241,129 @@ function SlideTools({ editor, close, toast }) {
           </select>
           <button className="secondary" onClick={() => run({ type: 'insertChart', chartType: chart })}>
             Insert chart
+          </button>
+        </div>
+        <h3>Animate the selected object</h3>
+        <div className="agGrid">
+          <label>
+            Animation
+            <select value={fx} onChange={(e) => animate(e.target.value)}>
+              {[
+                'appear',
+                'fade',
+                'flyIn',
+                'wipe',
+                'zoom',
+                'pulse',
+                'spin',
+                'growShrink',
+                'disappear',
+                'fadeOut',
+                'flyOut',
+                'wipeOut',
+                'zoomOut',
+              ].map((id) => (
+                <option key={id} value={id}>
+                  {id.replace(/([A-Z])/g, ' $1')}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Start
+            <select value={trigger} onChange={(e) => when(e.target.value)}>
+              <option value="onClick">On click</option>
+              <option value="withPrevious">With previous</option>
+              <option value="afterPrevious">After previous</option>
+            </select>
+          </label>
+        </div>
+        <div className="actions">
+          <button
+            className="secondary"
+            onClick={() => run({ type: 'addAnimation', preset: fx, trigger })}
+          >
+            Add animation
+          </button>
+        </div>
+        <h3>Slide size</h3>
+        <div className="actions">
+          <select
+            aria-label="Page size for slides"
+            value={size}
+            onChange={(e) => resize(e.target.value)}
+          >
+            <option value="13.333333,7.5">Widescreen (16:9)</option>
+            <option value="10,7.5">Standard (4:3)</option>
+            <option value="12,7.5">Wide (16:10)</option>
+            <option value="10,10">Square</option>
+            <option value="7.5,13.333333">Portrait (9:16)</option>
+            <option value="8.5,11">US Letter</option>
+            <option value="8.2677,11.6929">A4</option>
+          </select>
+          <button
+            className="secondary"
+            onClick={() => {
+              const [width, height] = size.split(',').map((n) => Math.round(Number(n) * 914400))
+              run({ type: 'setSlideSize', width, height, content: 'scale' })
+            }}
+          >
+            Resize deck
+          </button>
+        </div>
+        <h3>Slide numbers, dates and footers</h3>
+        <p>Requires the matching placeholders in the slide layout or master.</p>
+        <div className="agRow">
+          <label>
+            <input type="checkbox" checked={allLabels} onChange={(e) => spread(e.target.checked)} /> All
+            slides
+          </label>
+          <label>
+            <input type="checkbox" checked={skipTitle} onChange={(e) => skip(e.target.checked)} /> Skip
+            title layouts
+          </label>
+        </div>
+        <div className="actions">
+          {[true, false].map((show) => (
+            <button
+              key={String(show)}
+              className="secondary"
+              onClick={() => run({ type: 'setSlideNumbers', show, ...targets })}
+            >
+              {show ? 'Show numbers' : 'Hide numbers'}
+            </button>
+          ))}
+        </div>
+        <div className="actions">
+          {[true, false].map((show) => (
+            <button
+              key={String(show)}
+              className="secondary"
+              onClick={() => run({ type: 'setDateTime', show, ...targets })}
+            >
+              {show ? 'Show date' : 'Hide date'}
+            </button>
+          ))}
+        </div>
+        <div className="agStack">
+          <label>
+            Footer text
+            <input value={foot} maxLength={1024} onChange={(e) => setFoot(e.target.value)} />
+          </label>
+        </div>
+        <div className="actions">
+          <button
+            className="secondary"
+            disabled={!foot.trim()}
+            onClick={() => run({ type: 'setFooter', text: foot, show: true, ...targets })}
+          >
+            Set footer
+          </button>
+          <button
+            className="secondary"
+            onClick={() => run({ type: 'setFooter', show: false, ...targets })}
+          >
+            Hide footer
           </button>
         </div>
         <h3>Visibility</h3>
@@ -360,6 +494,7 @@ export default function Slides({ file, toast }) {
     }
   }
   const [tools, setTools] = useState(false)
+  const [presenter, setPresenter] = useState(false)
   const [rail, setRail] = useState(false)
   const [position, setPosition] = useState(''),
     [help, setHelp] = useState(false),
@@ -511,7 +646,7 @@ export default function Slides({ file, toast }) {
     if (result?.ok === false) toast(result.reason || 'This command is unavailable in the current view.')
   }
   const key = useEffectEvent((e) => {
-    if (phrases || check) return
+    if (phrases || check || presenter) return
     if (tools) {
       if (e.key === 'Escape') {
         e.preventDefault()
@@ -610,6 +745,12 @@ export default function Slides({ file, toast }) {
           disabled={!position}
         />
         <Button
+          label="Presenter tools"
+          icon={Presentation}
+          onClick={() => setPresenter(true)}
+          disabled={!position}
+        />
+        <Button
           tip="Export current slide to PNG"
           icon={ImageDown}
           onClick={() => output('image')}
@@ -679,6 +820,7 @@ export default function Slides({ file, toast }) {
           close={() => setPhrases(false)}
         />
       )}
+      {presenter && <Presenter editor={editor.current} close={() => setPresenter(false)} />}
       {tools && <SlideTools editor={editor.current} close={() => setTools(false)} toast={toast} />}
       {help && (
         <div

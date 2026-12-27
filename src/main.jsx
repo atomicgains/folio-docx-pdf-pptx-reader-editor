@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import './folio.css'
+import './suite.css'
 import Home from './Home'
 const PdfEditor = React.lazy(() => import('./PdfEditor'))
 import './pdf.css'

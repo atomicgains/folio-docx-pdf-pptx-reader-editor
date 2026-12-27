@@ -159,7 +159,12 @@ function localAssets() {
     if (
       !state ||
       !item.getURL().startsWith('blob:folio://app/') ||
-      !['png', 'jpg', 'jpeg', 'pdf', 'zip', 'txt'].includes(ext)
+      !(
+        ['png', 'jpg', 'jpeg', 'pdf', 'zip', 'txt'].includes(ext) ||
+        (state.ext === 'pdf' && ['docx', 'pptx', 'xlsx'].includes(ext)) ||
+        (state.ext === 'docx' && ['epub', 'md'].includes(ext)) ||
+        (state.ext === 'pptx' && ['mp4', 'webm'].includes(ext))
+      )
     ) {
       e.preventDefault()
       return
@@ -274,7 +279,10 @@ function open(s, onlyPdf = false) {
   const files = dialog.showOpenDialogSync(s.win, {
     properties: ['openFile', 'multiSelections'],
     filters: [
-      { name: onlyPdf ? 'PDF' : 'Atomic Gains Docs files', extensions: onlyPdf ? ['pdf'] : ['docx', 'pptx', 'pdf'] },
+      {
+        name: onlyPdf ? 'PDF' : 'Atomic Gains Docs files',
+        extensions: onlyPdf ? ['pdf'] : ['docx', 'pptx', 'pdf'],
+      },
     ],
   })
   for (const file of files || [])

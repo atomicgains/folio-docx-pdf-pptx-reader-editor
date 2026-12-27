@@ -1,6 +1,8 @@
 # PDF tools and compatibility
 
-Atomic Gains Docs 3.7 includes the [PdfCraft 0.23.2 web workbench](https://github.com/storytold/pdfcraft/releases/tag/v0.23.2) alongside its regular viewer. This provides a local path to the [advanced PDF workflows](https://github.com/storytold/pdfcraft#highlights). It runs on demand. A capable desktop is recommended for large documents or OCR.
+Atomic Gains Docs 3.8 includes the [PdfCraft 0.23.2 web workbench](https://github.com/storytold/pdfcraft/releases/tag/v0.23.2) alongside its regular viewer. This provides a local path to the [advanced PDF workflows](https://github.com/storytold/pdfcraft#highlights). It runs on demand. A capable desktop is recommended for large documents or OCR.
+
+[See the conversion, accessibility, comparison and page label tools in 3.8.](Feature-guide.md#pdfs)
 
 ## Choose a workspace
 
@@ -10,7 +12,7 @@ Inside Advanced PDF use **File → Save**, then **Download PDF** in the top Atom
 
 On phones, **Keep on device** saves the finished PDF directly in **On this device** under a new name ending in `-advanced.pdf`. This is a separate working copy. Use **Download PDF** as well for storage outside the browser.
 
-| Task | How to do it in Atomic Gains Docs 3.7 | Limits |
+| Task | How to do it in Atomic Gains Docs 3.8 | Limits |
 | --- | --- | --- |
 | Reading and navigation | Use either viewer for reading and search. Open Advanced PDF for tabs, layer controls, document inspection and bookmark navigation. | The advanced workspace uses desktop controls. Use landscape on a phone. |
 | Organise pages | Open **Pages**. Select, rotate, duplicate, insert, reorder or remove pages. | Review the result, especially after editing a form. |

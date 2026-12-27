@@ -12,6 +12,7 @@ import {
   Layers,
   X,
 } from 'lucide-react'
+import PdfExtras, { pdfExtras } from './PdfExtras'
 import { zipSync } from 'fflate'
 import { recognize, pageImage } from './scan'
 import { mac, send } from './bridge'
@@ -25,6 +26,7 @@ const tools = [
   ['properties', 'Document properties', 'Title, author, subject and keywords', FilePenLine],
   ['ocr', 'Recognize text', 'Offline English OCR and searchable copy', ScanText],
   ['image', 'Export page image', 'Save a high-resolution PNG', Image],
+  ...pdfExtras,
   ...(__MOBILE__
     ? []
     : [
@@ -94,6 +96,17 @@ export default function PdfTools({
   )
   const maxBytes = (__MOBILE__ ? 24 : 96) * 1024 * 1024
   const supported = {
+    ...Object.fromEntries(
+      pdfExtras.map(([name]) => [
+        name,
+        canExtract &&
+          (['number', 'bates', 'watermark'].includes(name)
+            ? edit.canEdit()
+            : ['compact', 'compare', 'images', 'pptx'].includes(name)
+              ? render?.canRender()
+              : true),
+      ])
+    ),
     advanced: true,
     folder: saved,
     merge: edit?.canEdit(),
@@ -190,7 +203,11 @@ export default function PdfTools({
         if (tool === 'image') {
           const list = pageList(range, pages)
           if (list.length !== 1) throw Error('Choose one page at a time.')
-          result([await pageImage(viewer, list[0]), 'image/png', 'Atomic-Gains-Docs-page-' + (list[0] + 1) + '.png'])
+          result([
+            await pageImage(viewer, list[0]),
+            'image/png',
+            'Atomic-Gains-Docs-page-' + (list[0] + 1) + '.png',
+          ])
         } else {
           abort.current = new AbortController()
           const scan = await recognize({
@@ -297,6 +314,16 @@ export default function PdfTools({
             {!matches.length && !commands.length && <p>No matching tools.</p>}
           </div>
         </>
+      ) : pdfExtras.some(([key]) => key === tool) ? (
+        <PdfExtras
+          key={tool}
+          tool={tool}
+          viewer={viewer}
+          pages={pages}
+          progress={progress}
+          busy={busy}
+          maxBytes={maxBytes}
+        />
       ) : (
         <form
           onSubmit={(e) => {
@@ -541,7 +568,9 @@ export default function PdfTools({
                   <button
                     type="button"
                     className="secondary"
-                    onClick={() => fileLink(text, 'text/plain;charset=utf-8', 'Atomic-Gains-Docs-text.txt')}
+                    onClick={() =>
+                      fileLink(text, 'text/plain;charset=utf-8', 'Atomic-Gains-Docs-text.txt')
+                    }
                   >
                     Save corrected text
                   </button>
