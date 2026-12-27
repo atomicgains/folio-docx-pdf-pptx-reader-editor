@@ -150,6 +150,26 @@ def exercise(page, path, ext):
     press("Close AI Writing Checker")
     print("PASS offline Pattern Check",ext,flush=True)
     if ext=='pptx':
+        # Speaker notes can use contenteditable="plaintext-only". Select the
+        # five words in the notes and verify no other slide text leaks in.
+        pane=page.locator('.pptx-notes__text').first
+        if pane.is_visible():
+            pane.evaluate("""el => {
+                el.focus()
+                const range = document.createRange()
+                range.selectNodeContents(el)
+                const sel = getSelection()
+                sel.removeAllRanges()
+                sel.addRange(range)
+            }""")
+            press('Word Stats')
+            stats.get_by_text('5 words',exact=True).wait_for()
+            assert stats.get_by_label('Analyze',exact=True).input_value()=='selection'
+            assert stats.locator('.phraseRow').count()==0
+            stats.get_by_label('Analyze',exact=True).select_option('all')
+            stats.get_by_text('journey',exact=True).wait_for()
+            press('Close Word Stats')
+            print('PASS highlighted speaker notes',flush=True)
         # Dismiss only our deliberately unsaved synthetic notes.
         def leave(dialog):
             assert dialog.type == "confirm" and dialog.message.startswith("Leave without saving")
