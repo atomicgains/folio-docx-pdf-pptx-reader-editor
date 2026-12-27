@@ -119,3 +119,82 @@ test('page labels respect crop origin, all quarter turns and numbering modes', a
     /too large/
   )
 })
+
+import { reviewCopy, saveSources, importSources } from '../src/reviewCopy.mjs'
+import { timings, rehearsalText } from '../src/rehearsal.mjs'
+import { printCheck, setReadingInfo } from '../src/printCheck.mjs'
+import { logoPDF } from '../src/pdfOutput.mjs'
+import { PDFName } from 'pdf-lib'
+
+test('review copy marks both sides, retains paragraphs and escapes arbitrary reviewer and draft text', () => {
+  const old = ['a < b', 'red pen', 'discard', 'end'],
+    next = ['a < b', 'blue pen', 'end', 'extra']
+  const file = unzipSync(reviewCopy({ old, changes: align(old, next) }, 'A & "team"'))
+  assert.equal(Object.keys(file).length, 3)
+  const xml = strFromU8(file['word/document.xml'])
+  assert.match(xml, /w:author="A &amp; &quot;team&quot;"/)
+  assert.match(xml, /a &lt; b/)
+  assert.match(xml, /<w:delText xml:space="preserve">red</)
+  assert.match(xml, /<w:t xml:space="preserve">blue</)
+  assert.match(xml, /<w:pPr><w:rPr><w:del /)
+  assert.match(xml, /<w:pPr><w:rPr><w:ins /)
+  const ids = [...xml.matchAll(/w:id="(\d+)"/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length)
+})
+test('citation files merge without duplicates, ignore foreign fields and fail atomically', () => {
+  const f = { author: 'Author', title: 'Plan', year: '2026', where: '', url: '' }
+  assert.deepEqual(importSources(saveSources([f, { ...f, extra: 123 }]), []), [f])
+  assert.deepEqual(importSources(saveSources([f]), [f]), [f])
+  const current = [f]
+  for (const bad of ['{}', saveSources([f, { ...f, title: 22 }]), saveSources(Array(201).fill(f))])
+    assert.throws(() => importSources(bad, current))
+  assert.deepEqual(current, [f])
+})
+test('rehearsal timing counts revisits, skips, pause and reset', () => {
+  const t = timings([3, 0, 4], 0, 100)
+  t.move(1, 1600)
+  t.pause(true, 1800)
+  t.move(0, 3800)
+  t.pause(false, 4800)
+  const a = t.read(5200)
+  assert.equal(a.total, 2100)
+  assert.equal(a.current, 1900)
+  assert.equal(a.rows[0].visits, 2)
+  assert.match(rehearsalText(a), /5\t0.0\t0/)
+  t.reset(5600)
+  assert.equal(t.read(9800).total, 0)
+})
+test('print report, language, title and logo on rotated pages make independent copies', async () => {
+  const d = await PDFDocument.create()
+  d.addPage([612, 792]).drawText('One')
+  d.addPage([700, 900]).setRotation(degrees(90))
+  setReadingInfo(d, { docTitle: 'My file', language: 'en-us' })
+  assert.throws(() => setReadingInfo(d, { docTitle: '', language: 'English!' }))
+  const bytes = await d.save()
+  const png = readFileSync('docs/ai-check.png')
+  const marked = await logoPDF(
+    bytes,
+    { opacity: 35, tilt: 25, scale: 35, logoPosition: 'bottom-right' },
+    [1],
+    png
+  )
+  const doc = await PDFDocument.load(marked)
+  assert.equal(doc.getTitle(), 'My file')
+  assert.equal(doc.catalog.lookup(PDFName.of('Lang')).decodeText(), 'en-US')
+  assert.equal(doc.getPage(0).node.Resources().lookup(PDFName.of('XObject')).keys().length, 0)
+  assert.equal(doc.getPage(1).node.Resources().lookup(PDFName.of('XObject')).keys().length, 1)
+  assert.match(printCheck(doc, [0, 1]), /Mixed page sizes/)
+  assert.match(printCheck(doc, [0]), /Helvetica/)
+  assert.match(printCheck(doc, [1]), /DeviceRGB/)
+  assert.equal(d.getPage(1).node.Contents(), undefined)
+})
+
+test('delimited Excel export keeps empty fields and treats formulas as text', () => {
+  const xml = strFromU8(
+    unzipSync(spreadsheet([{ page: 2, text: 'A||=2+2|D' }], 'pipe'))['xl/worksheets/sheet1.xml']
+  )
+  assert.match(xml, /autoFilter ref="A1:F2"/)
+  assert.match(xml, /<c r="E2".*>=2\+2</)
+  assert.ok(!xml.includes('<f>'))
+  assert.throws(() => spreadsheet([{ page: 3, text: 'x,'.repeat(25) }], 'comma'), /columns/)
+})

@@ -6,9 +6,14 @@ Atomic Gains Docs (formerly Folio) is a free, open-source DOCX editor, PDF edito
 
 This is a public beta. Keep a copy of important files. Windows may show an unknown publisher warning. Mac builds have no Apple notarization.
 
-## New in 3.8
+## New in 3.9
 
-Compare two drafts and apply individual edits. Create slide handouts or a silent presentation video. Compare PDFs, add watermarks or page numbers and export to Word, Excel or PowerPoint. [See exactly what each tool handles](docs/Feature-guide.md).
+- **Word** lets you download a text-only DOCX with tracked insertions and deletions. Choose a reviewer name and accept or reject changes in a separate copy. Save and reimport citation lists.
+- **Slides** adds a rehearsal report with time and visits per slide, six pen colors and annotated PNG snapshots. When Picture in Picture is available, Audience view shows slides, pointer and ink in a floating window without your notes.
+- **PDF** adds logos and image watermarks, consecutive Bates numbering across files, title and language settings, and a print check for page sizes, bleed, fonts and image colors. When exporting to Excel, split text at spaces or other separators.
+- Everything runs on your device. Keep the originals and review exported copies, especially revisions, signatures and complex layouts.
+
+[See exactly what each tool handles](docs/Feature-guide.md).
 
 ## DOCX reader and editor
 
@@ -66,9 +71,9 @@ Open [Releases](https://github.com/atomicgains/folio-docx-pdf-pptx-reader-editor
 
 | Platform | File | Getting started |
 | --- | --- | --- |
-| Windows x64 | `Atomic-Gains-Docs-3.8-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
-| Mac with Apple silicon | `Atomic-Gains-Docs-3.8-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
-| Mac with Intel | `Atomic-Gains-Docs-3.8-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Windows x64 | `Atomic-Gains-Docs-3.9-Windows-x64.exe` | Keep the executable in a permanent folder. Open it and select **Set as default editor** to register it. |
+| Mac with Apple silicon | `Atomic-Gains-Docs-3.9-macOS-Apple-Silicon.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
+| Mac with Intel | `Atomic-Gains-Docs-3.9-macOS-Intel.zip` | Expand the ZIP in Finder and move Atomic Gains Docs.app to Applications. |
 
 Windows uses .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime. The Mac build includes Electron and targets macOS 13 or newer. Check **Apple menu → About This Mac** for the processor. The Mac builds use ad hoc signatures without a Developer ID or Apple notarization. The Windows executable has no publisher certificate. Read [the installation guide](docs/Guide.md) before using a downloaded build.
 

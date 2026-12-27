@@ -415,3 +415,44 @@ dialog.agProject {
     min-height: 30px;
   }
 }
+
+.agReport table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.agReport th,
+.agReport td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 6px;
+}
+.agReport summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.agStage aside small {
+  display: block;
+  margin-bottom: 6px;
+}
+@media (max-width: 760px) {
+  .agStageBar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .agStageBar button,
+  .agStageBar select {
+    flex: none;
+  }
+}
+
+.agStage .agStageBar select {
+  appearance: auto;
+  background-color: #24314c;
+  color: #fff;
+  color-scheme: dark;
+  -webkit-text-fill-color: #fff;
+}

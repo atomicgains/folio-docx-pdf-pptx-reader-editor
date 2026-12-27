@@ -100,8 +100,8 @@ export default function PdfTools({
       pdfExtras.map(([name]) => [
         name,
         canExtract &&
-          (['number', 'bates', 'watermark'].includes(name)
-            ? edit.canEdit()
+          (['number', 'bates', 'watermark', 'logo', 'readingInfo'].includes(name)
+            ? edit.canEdit() && (name !== 'readingInfo' || metadata?.canUpdate())
             : ['compact', 'compare', 'images', 'pptx'].includes(name)
               ? render?.canRender()
               : true),

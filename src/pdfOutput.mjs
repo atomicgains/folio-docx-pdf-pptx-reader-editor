@@ -1,3 +1,4 @@
+import { wordPackage } from './reviewCopy.mjs'
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib'
 import { strToU8, strFromU8, zipSync, unzipSync } from 'fflate'
 
@@ -114,23 +115,7 @@ export function textDocx(pages) {
         .join('')
     )
     .join('<w:p><w:r><w:br w:type="page"/></w:r></w:p>')
-  return zipSync({
-    '[Content_Types].xml': xml(
-      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'
-    ),
-    '_rels/.rels': xml(
-      '<Relationships xmlns="' +
-        pkg +
-        '"><Relationship Id="rId1" Type="' +
-        rels +
-        '/officeDocument" Target="word/document.xml"/></Relationships>'
-    ),
-    'word/document.xml': xml(
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
-        body +
-        '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:bottom="1080" w:left="1080" w:right="1080"/></w:sectPr></w:body></w:document>'
-    ),
-  })
+  return wordPackage(body)
 }
 export function pictureDeck(template, images) {
   // Use only the packaged empty deck, with its existing theme and layout.
@@ -218,4 +203,36 @@ export function pictureDeck(template, images) {
   )
   for (const name of Object.keys(z)) if (name.startsWith('ppt/notesSlides/')) delete z[name]
   return zipSync(z, { level: 0 })
+}
+
+// Fit the rotated bounding rectangle inside the requested fraction of the
+// visible area. Flatten the chosen image to clean pixels before embedding it.
+export async function logoPDF(data, opts, indices, png) {
+  const pdf = await PDFDocument.load(data, { updateMetadata: false }),
+    image = await pdf.embedPng(png)
+  const tilt = Number(opts.tilt),
+    alpha = Number(opts.opacity) / 100,
+    fraction = Number(opts.scale) / 100
+  if (!(Math.abs(tilt) <= 90 && alpha >= 0.05 && alpha <= 1 && fraction >= 0.05 && fraction <= 1))
+    throw Error('Check image size, angle and opacity.')
+  const rad = (tilt * Math.PI) / 180,
+    c = Math.cos(rad),
+    s = Math.sin(rad)
+  const rw = image.width * Math.abs(c) + image.height * Math.abs(s),
+    rh = image.width * Math.abs(s) + image.height * Math.abs(c)
+  for (const i of indices) {
+    const page = pdf.getPage(i),
+      { w, h, angle, point } = visibleBox(page)
+    const pad = 18,
+      k = fraction * Math.min((w - 2 * pad) / rw, (h - 2 * pad) / rh)
+    if (!(k > 0 && Number.isFinite(k))) throw Error('Page ' + (i + 1) + ' is too small.')
+    const width = image.width * k,
+      height = image.height * k
+    const [row, col] = opts.logoPosition.split('-')
+    const u = col === 'left' ? pad + (rw * k) / 2 : col === 'right' ? w - pad - (rw * k) / 2 : w / 2
+    const v = row === 'top' ? h - pad - (rh * k) / 2 : row === 'bottom' ? pad + (rh * k) / 2 : h / 2
+    const [x, y] = point(u - (width * c - height * s) / 2, v - (width * s + height * c) / 2)
+    page.drawImage(image, { x, y, width, height, rotate: degrees(tilt + angle), opacity: alpha })
+  }
+  return pdf.save({ updateFieldAppearances: false })
 }

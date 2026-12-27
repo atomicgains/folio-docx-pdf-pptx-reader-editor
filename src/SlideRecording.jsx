@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { download } from '../mobile/files'
+import { paintSlide } from './Audience'
 
 // Capture exactly one canvas. Never request desktop capture, camera, microphone
 // or speaker notes. Stop and release every track on exit, error or the size cap.
@@ -29,7 +30,7 @@ export default function SlideRecording({ panel, ratio, loaded, onState }) {
     const canvas = document.createElement('canvas')
     canvas.width = Math.max(64, Math.round(Math.min(1280, ratio * 1280) / 2) * 2)
     canvas.height = Math.max(64, Math.round(Math.min(1280, 1280 / ratio) / 2) * 2)
-    const ctx = canvas.getContext('2d')
+
     let timer,
       stream,
       recorder,
@@ -52,37 +53,7 @@ export default function SlideRecording({ panel, ratio, loaded, onState }) {
       if (message) fail(message)
     }
     function paint() {
-      const root = panel.current
-      if (!root || closed) return
-      const blank = root.querySelector('.agBlank')
-      if (blank) {
-        ctx.fillStyle = blank.style.background
-        ctx.fillRect(0, 0, canvas.width, canvas.height)
-        return
-      }
-      const img = root.querySelector('.agFrame img'),
-        ink = root.querySelector('.agFrame canvas')
-      if (!img?.naturalWidth || !ink) return
-      ctx.fillStyle = 'white'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-      ctx.drawImage(ink, 0, 0, canvas.width, canvas.height)
-      const pointer = root.querySelector('.agDot')
-      if (pointer && !pointer.hidden && pointer.style.display === 'block') {
-        ctx.beginPath()
-        ctx.arc(
-          (parseFloat(pointer.style.left) * canvas.width) / 100,
-          (parseFloat(pointer.style.top) * canvas.height) / 100,
-          7,
-          0,
-          Math.PI * 2
-        )
-        ctx.fillStyle = 'red'
-        ctx.fill()
-        ctx.strokeStyle = 'white'
-        ctx.lineWidth = 2
-        ctx.stroke()
-      }
+      if (!closed) paintSlide(panel.current, canvas)
     }
     try {
       fail('')

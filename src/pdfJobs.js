@@ -1,8 +1,9 @@
+import { printCheck, setReadingInfo } from './printCheck.mjs'
 import { spreadsheet } from './publishing.mjs'
 import { PDFDocument, PDFName } from 'pdf-lib'
-import { zipSync } from 'fflate'
+import { zipSync, strToU8 } from 'fflate'
 import { pageImage, withInput } from './scan'
-import { stampPDF, textDocx, pictureDeck } from './pdfOutput.mjs'
+import { logoPDF, stampPDF, textDocx, pictureDeck } from './pdfOutput.mjs'
 import { pageList } from './pageRanges.mjs'
 import { wordDiff } from './revision.mjs'
 
@@ -138,15 +139,116 @@ async function differences({ viewer, pages, file, maxBytes, progress, signal }) 
     signal
   )
 }
+// Permit only decoded, re-encoded raster pixels. Preserve PNG transparency.
+// Do not copy embedded links, private EXIF information or unused source bytes.
+async function cleanLogo(file) {
+  if (!file?.size || file.size > 8 * 1024 * 1024) throw Error('Choose a PNG or JPEG up to 8 MB.')
+  const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer())
+  const jpeg = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255
+  if (!jpeg && ![137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v))
+    throw Error('Choose a PNG or JPEG logo.')
+  const url = URL.createObjectURL(new Blob([file], { type: jpeg ? 'image/jpeg' : 'image/png' }))
+  try {
+    const img = new Image()
+    img.src = url
+    await img.decode()
+    const w = img.naturalWidth,
+      h = img.naturalHeight
+    if (!w || !h || w * h > 16000000) throw Error('Choose an image under 16 megapixels.')
+    const c = document.createElement('canvas'),
+      scale = Math.min(1, 2048 / Math.max(w, h))
+    c.width = Math.max(1, Math.round(w * scale))
+    c.height = Math.max(1, Math.round(h * scale))
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+    const blob = await new Promise((resolve) => c.toBlob(resolve, 'image/png'))
+    if (!blob) throw Error('Cannot prepare that logo.')
+    return new Uint8Array(await blob.arrayBuffer())
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+// Process each additional file in its own restricted viewer. Keep output
+// names independent of untrusted file names, and never emit a partial batch.
+async function batchBates(job, first, indices) {
+  const { options, signal, maxBytes, progress } = job
+  const inputs = options.batch
+  if (
+    inputs.length > 10 ||
+    inputs.some((f) => !f.size || !f.name.toLowerCase().endsWith('.pdf')) ||
+    inputs.reduce((s, f) => s + f.size, first.byteLength) > maxBytes
+  )
+    throw Error('Select up to ten additional PDFs within the combined size limit.')
+  let number = Number(options.start),
+    used = 0,
+    total = 0
+  const zip = {},
+    report = ['Output\tPages numbered\tFirst number\tLast number']
+  async function add(data, order, index) {
+    signal.throwIfAborted()
+    if (!order.length || (total += order.length) > 2500 || data.byteLength > maxBytes)
+      throw Error('Use fewer files or pages.')
+    const bytes = await stampPDF(data, 'bates', { ...options, start: String(number) }, order)
+    if ((used += bytes.length) > maxBytes) throw Error('The batch is too large. Use fewer files.')
+    const path = 'Document-' + String(index + 1).padStart(2, '0') + '.pdf'
+    zip[path] = bytes
+    report.push([path, order.length, number, number + order.length - 1].join('\t'))
+    number += order.length
+  }
+  await add(first, indices, 0)
+  for (const [index, file] of inputs.entries()) {
+    progress('Numbering document ' + (index + 2) + ' of ' + (inputs.length + 1) + '…')
+    await withInput(
+      file,
+      async (viewer) => {
+        if (!viewer.get('pageEdit').canEdit())
+          throw Error('One of the additional files does not allow editing.')
+        const count = viewer.documents.getActive().pageCount
+        if (!count || count > 2500) throw Error('Use a shorter document.')
+        await add(
+          await viewer.documents.download(undefined, { mode: 'rewrite' }),
+          Array.from({ length: count }, (_, i) => i),
+          index + 1
+        )
+      },
+      signal
+    )
+  }
+  signal.throwIfAborted()
+  zip['Numbering.txt'] = strToU8(report.join('\r\n'))
+  return [zipSync(zip, { level: 0 }), 'application/zip', 'Numbered-documents.zip']
+}
 export async function runPDF(job) {
   const { tool, viewer, pages, options, progress, signal, maxBytes } = job
   if (tool === 'compare') return differences(job)
   const indices = pageList(options.range, pages)
   const pdfResult = (bytes, name) => [bytes, 'application/pdf', name + '.pdf']
-  if (['number', 'bates', 'watermark'].includes(tool)) {
+  if (tool === 'print' || tool === 'readingInfo') {
+    if (
+      tool === 'readingInfo' &&
+      (!viewer.get('pageEdit').canEdit() || !viewer.tryGet('metadata')?.canUpdate())
+    )
+      throw Error('Document properties are restricted.')
+    if (tool === 'print' && indices.length > (__MOBILE__ ? 60 : 200))
+      throw Error('Check a smaller range of pages.')
+    const data = await viewer.documents.download(undefined, { mode: 'rewrite' })
+    if (data.byteLength > maxBytes || pages > 2500) throw Error('Use a smaller PDF.')
+    const doc = await PDFDocument.load(data, { updateMetadata: false })
+    signal.throwIfAborted()
+    if (tool === 'print')
+      return [printCheck(doc, indices), 'text/plain;charset=utf-8', 'Print-check.txt']
+    setReadingInfo(doc, options)
+    return pdfResult(await doc.save({ updateFieldAppearances: false }), 'Reading-properties')
+  }
+  if (['number', 'bates', 'watermark', 'logo'].includes(tool)) {
     if (!viewer.get('pageEdit').canEdit()) throw Error('Editing is restricted.')
     const data = await viewer.documents.download(undefined, { mode: 'rewrite' })
     if (data.byteLength > maxBytes || pages > 2500) throw Error('Use a smaller PDF.')
+    if (tool === 'logo') {
+      const png = await cleanLogo(job.file)
+      signal.throwIfAborted()
+      return pdfResult(await logoPDF(data, options, indices, png), 'Image-watermark')
+    }
+    if (tool === 'bates' && options.batch.length) return batchBates(job, data, indices)
     return pdfResult(await stampPDF(data, tool, options, indices), 'Stamped-copy')
   }
   if (indices.length > (__MOBILE__ ? 60 : 200)) throw Error('Export a smaller page range.')
@@ -169,7 +271,7 @@ export async function runPDF(job) {
         'Title: ' + (doc.getTitle()?.trim() || 'Missing. Set a title in Document properties.'),
         'Language: ' +
           (doc.catalog.lookup(PDFName.of('Lang'))?.decodeText?.() ||
-            'Missing. Set the PDF language in a tag editor.'),
+            'Missing. Use Set title and language.'),
         'Structure tree: ' +
           (doc.catalog.has(PDFName.of('StructTreeRoot'))
             ? 'Present. Check reading order manually.'
@@ -186,7 +288,10 @@ export async function runPDF(job) {
       throw Error('No selectable text found. Use Recognize text on a scan first.')
     if (tool === 'xlsx')
       return [
-        spreadsheet(lines.map((text, n) => ({ text, page: indices[n] + 1 }))),
+        spreadsheet(
+          lines.map((text, n) => ({ text, page: indices[n] + 1 })),
+          options.separator
+        ),
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         'PDF-lines.xlsx',
       ]
